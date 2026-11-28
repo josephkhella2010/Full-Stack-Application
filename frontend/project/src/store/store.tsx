@@ -4,6 +4,10 @@ import rootSaga from "./reduxSaga/rootSaga";
 import UserSliceReducer from "./reduxSlices/userSlice/UserSlice";
 import LoadingErrorReducer from "./reduxSlices/LoadingSlice/LoadingAndErrorSlice";
 import BookReducer from "./reduxSlices/bookSlice/BookSlice";
+import loanReducer from "./reduxSlices/loanSlice/LoanSlice";
+
+
+
 const sagaMiddleware = createSagaMiddleware();
 
 export const store = configureStore({
@@ -11,6 +15,7 @@ export const store = configureStore({
     userSlice: UserSliceReducer,
     loadingErrorSlice: LoadingErrorReducer,
     bookSlice: BookReducer,
+    loanSlice:loanReducer
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

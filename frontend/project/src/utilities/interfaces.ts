@@ -18,3 +18,17 @@ export interface BookType {
   imgs: string[];
   userId: null | string;
 }
+
+export interface LoanType {
+  id: number;
+  bookId: number;
+  userId: string;
+  loanDate: string;
+  dueDate: string;
+  returnedAt: string | null;
+  status: "active" | "returned";
+  createdAt: string;
+  updatedAt: string;
+  book?: BookType;
+  user?: UserType;
+}

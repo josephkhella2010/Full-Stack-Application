@@ -10,6 +10,11 @@ import { watchFetchBookById } from "./bookSaga/fetchBookById";
 import { watchAddBookToUser } from "./bookSaga/fetchAddBookToUser";
 import { watchFetchUserBooks } from "./bookSaga/fetchAllBooksForUser";
 import { watchDeleteUserBook } from "./bookSaga/fetchDeleteBookFromUser";
+import { watchGetBookLoan } from "./LoanSaga/GetBookLoanSaga";
+import { watchGetAllLoans } from "./LoanSaga/GetAllLoansSaga";
+import { watchGetUserLoans } from "./LoanSaga/GetUserLoansSaga";
+import { watchCreateLoanToUser } from "./LoanSaga/CreateLoanToUserSaga";
+
 
 export default function* RootSaga() {
   yield all([
@@ -23,6 +28,11 @@ export default function* RootSaga() {
     watchFetchBookById(),
     watchAddBookToUser(),
     watchFetchUserBooks(),
-    watchDeleteUserBook()
+    watchDeleteUserBook(),
+    watchGetUserLoans(),
+    watchGetAllLoans(),
+    watchGetBookLoan(),
+    watchCreateLoanToUser()
+   
   ]);
 }
