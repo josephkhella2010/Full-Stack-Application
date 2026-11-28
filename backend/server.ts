@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import "./models/associations.js";
 import { connectDatabase } from "./config/connectDatabase.js";
 
 // api routes
@@ -17,6 +18,10 @@ import createBook from "./routes/BookRoutes/createBook.js";
 import addBookToUser from "./routes/BookRoutes/addBookToUser.js";
 import getUserBooks from "./routes/BookRoutes/getUserBooks.js";
 import deleteUserBooks from "./routes/BookRoutes/deleteBookFromUser.js";
+// api loan
+import  LoanBook from "./routes/LoanRoutes/LoanRoutes.js";
+import myLoanRoutes from "./routes/LoanRoutes/MyLoanRoutes.js";
+import allLoanRoutes from "./routes/LoanRoutes/AllLoanRoutes.js";
 ///
 const app = express();
 const PORT = Number(process.env.PORT) || 5020;
@@ -53,6 +58,10 @@ app.use("/api", addBookToUser);
 app.use("/api", addBookToUser);
 app.use("/api", getUserBooks);
 app.use("/api", deleteUserBooks);
+// Loan Routes
+app.use("/api", LoanBook);
+app.use("/api", myLoanRoutes);
+app.use("/api", allLoanRoutes);
 
 ///
 
