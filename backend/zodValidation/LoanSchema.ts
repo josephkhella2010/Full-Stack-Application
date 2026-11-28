@@ -32,6 +32,8 @@ export const updateLoanStatusSchema = z.object({
   }),
 });
 
+
+
 // TypeScript types
 export type CreateLoanInput = z.infer<typeof createLoanSchema>;
 export type LoanIdInput = z.infer<typeof loanIdSchema>;

@@ -13,10 +13,10 @@ export default function NavBar() {
 
   // Get logged-in user and token from Redux
   const { userStoraged, token } = useSelector(
-    (state: RootState) => state.userSlice.userStore,
+    (state: RootState) => state.userSlice.userStore
   );
   const user = useSelector(
-    (state: RootState) => state.userSlice.userStore.userStoraged,
+    (state: RootState) => state.userSlice.userStore.userStoraged
   );
 
   // Check if user is logged in
@@ -48,6 +48,11 @@ export default function NavBar() {
 
         break;
 
+      case "loan":
+        navigate("/my-loans");
+
+        break;
+
       default:
         break;
     }
@@ -65,8 +70,8 @@ export default function NavBar() {
       dispatch({
         type: "FETCH_DELETE_USER",
         payload: {
-          uid: user.firebaseUid,
-        },
+          uid: user.firebaseUid
+        }
       });
     }
   };
@@ -87,6 +92,7 @@ export default function NavBar() {
           <div className="user-menu">
             <li onClick={() => navigateUrl("books")}>Books</li>
             <li onClick={() => navigateUrl("library")}>My Library</li>
+            <li onClick={() => navigateUrl("loan")}>My Loans Book</li>
 
             <button
               type="button"
