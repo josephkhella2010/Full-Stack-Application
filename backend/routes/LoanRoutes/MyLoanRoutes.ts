@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 
 import { Loan } from "../../models/LoanSchema.js";
@@ -6,7 +5,7 @@ import { Book } from "../../models/BookSchema.js";
 
 import {
   firebaseAuth,
-  type AuthRequest,
+  type AuthRequest
 } from "../../middleware/firebaseAuth.js";
 
 const router = Router();
@@ -22,7 +21,7 @@ router.get("/my-loans", firebaseAuth, async (req, res) => {
     if (!userId) {
       return res.status(401).json({
         success: false,
-        message: "User authentication failed",
+        message: "User authentication failed"
       });
     }
 
@@ -30,28 +29,29 @@ router.get("/my-loans", firebaseAuth, async (req, res) => {
     const loans = await Loan.findAll({
       where: {
         userId,
+        status: "active"
       },
       include: [
         {
           model: Book,
-          as: "book",
-        },
+          as: "book"
+        }
       ],
-      order: [["loanDate", "DESC"]],
+      order: [["loanDate", "DESC"]]
     });
 
     return res.status(200).json({
       success: true,
       message: "Your loans fetched successfully",
       count: loans.length,
-      loans,
+      loans
     });
   } catch (error) {
     console.error("Get my loans error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Failed to fetch your loans",
+      message: "Failed to fetch your loans"
     });
   }
 });

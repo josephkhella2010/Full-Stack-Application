@@ -10,32 +10,35 @@ const router = Router();
 router.get("/loans", firebaseAuth, async (_req, res) => {
   try {
     const loans = await Loan.findAll({
+      where: {
+        status: "active"
+      },
       include: [
         {
           model: Book,
-          as: "book",
+          as: "book"
         },
         {
           model: User,
           as: "user",
-          attributes: { exclude: ["password"] },
-        },
+          attributes: { exclude: ["password"] }
+        }
       ],
-      order: [["loanDate", "DESC"]],
+      order: [["loanDate", "DESC"]]
     });
 
     return res.status(200).json({
       success: true,
       message: "All loans fetched successfully",
       count: loans.length,
-      loans,
+      loans
     });
   } catch (error) {
     console.error("Get all loans error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Failed to fetch all loans",
+      message: "Failed to fetch all loans"
     });
   }
 });
