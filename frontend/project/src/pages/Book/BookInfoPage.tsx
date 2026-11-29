@@ -130,19 +130,19 @@ function BookDetailsPage() {
   const book = useSelector((state: RootState) => state.bookSlice.bookById);
 
   const user = useSelector(
-    (state: RootState) => state.userSlice.userStore.userStoraged,
+    (state: RootState) => state.userSlice.userStore.userStoraged
   );
 
   const activeLoan = useSelector(
-    (state: RootState) => state.loanSlice.activeLoan,
+    (state: RootState) => state.loanSlice.activeLoan
   );
 
   const isLoading = useSelector(
-    (state: RootState) => state.loadingErrorSlice.isLoading,
+    (state: RootState) => state.loadingErrorSlice.isLoading
   );
 
   const error = useSelector(
-    (state: RootState) => state.loadingErrorSlice.error,
+    (state: RootState) => state.loadingErrorSlice.error
   );
 
   const alreadyAdded = book?.userId === user?.firebaseUid;
@@ -152,11 +152,17 @@ function BookDetailsPage() {
     book?.userId !== undefined &&
     book?.userId !== user?.firebaseUid;
 
-  // Check whether ANY user has an active loan for this book
-  const alreadyLoaned =
-    activeLoan !== null &&
+  ////
+  const isAlreadyLoaned =
     activeLoan?.status === "active" &&
     String(activeLoan.bookId) === String(book?.id);
+
+  const isMyLoan = isAlreadyLoaned && activeLoan?.userId === user?.firebaseUid;
+
+  const isAnotherUsersLoan =
+    isAlreadyLoaned && activeLoan?.userId !== user?.firebaseUid;
+
+  //////
 
   useEffect(() => {
     if (id) {
@@ -164,19 +170,19 @@ function BookDetailsPage() {
 
       dispatch({
         type: "FETCH_BOOK_BY_ID",
-        payload: bookId,
+        payload: bookId
       });
 
       dispatch({
         type: "FETCH_BOOK_LOAN",
-        payload: bookId,
+        payload: bookId
       });
     }
 
     if (user?.firebaseUid) {
       dispatch({
         type: "FETCH_USER_BOOKS",
-        payload: user.firebaseUid,
+        payload: user.firebaseUid
       });
     }
   }, [dispatch, id, user?.firebaseUid]);
@@ -196,24 +202,19 @@ function BookDetailsPage() {
       type: "ADD_BOOK_TO_USER",
       payload: {
         bookId: book.id,
-        userId: user.firebaseUid,
-      },
+        userId: user.firebaseUid
+      }
     });
   };
 
   const handleLoanBook = () => {
-    if (
-      !book ||
-      !user?.firebaseUid ||
-      alreadyLoaned ||
-      isLoading
-    ) {
+    if (!book || !user?.firebaseUid || isAlreadyLoaned || isLoading) {
       return;
     }
 
     dispatch({
       type: "CREATE_LOAN",
-      payload: book.id,
+      payload: book.id
     });
   };
 
@@ -236,22 +237,14 @@ function BookDetailsPage() {
       <p>{book.description}</p>
 
       {book.imgs?.map((img, index) => (
-        <img
-          key={index}
-          src={img}
-          alt={book.title}
-          width="200"
-        />
+        <img key={index} src={img} alt={book.title} width="200" />
       ))}
 
       <div>
         <button
           onClick={handleAddBook}
           disabled={
-            !user?.firebaseUid ||
-            alreadyAdded ||
-            alreadyTaken ||
-            isLoading
+            !user?.firebaseUid || alreadyAdded || alreadyTaken || isLoading
           }
         >
           {alreadyAdded
@@ -262,21 +255,42 @@ function BookDetailsPage() {
                 ? "Login to add book"
                 : "Add to My Library"}
         </button>
+        <div>
+          {!user?.firebaseUid ? (
+            <>
+              <button disabled>Login to loan this book</button>
+              <button disabled>Return Book</button>
+            </>
+          ) : isMyLoan ? (
+            <>
+              <button disabled>You have already borrowed this book</button>
 
-        <button
-          onClick={handleLoanBook}
-          disabled={
-            !user?.firebaseUid ||
-            alreadyLoaned ||
-            isLoading
-          }
-        >
-          {!user?.firebaseUid
-            ? "Login to loan book"
-            : alreadyLoaned
-              ? "Already loaned"
-              : "Loan Book"}
-        </button>
+              <button
+                onClick={() =>
+                  dispatch({
+                    type: "RETURN_LOAN",
+                    payload: activeLoan.id
+                  })
+                }
+                disabled={isLoading}
+              >
+                Return Book
+              </button>
+            </>
+          ) : isAnotherUsersLoan ? (
+            <>
+              <button disabled>This book is borrowed by another user</button>
+              <button disabled>Return Book</button>
+            </>
+          ) : (
+            <>
+              <button onClick={handleLoanBook} disabled={isLoading}>
+                Loan Book
+              </button>
+              <button disabled>Return Book</button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

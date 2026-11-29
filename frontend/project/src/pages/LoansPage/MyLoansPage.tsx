@@ -70,6 +70,17 @@ function MyLoansPage() {
               )}
 
               <Link to={`/book/${loan.bookId}`}>View book</Link>
+              <button
+                onClick={() =>
+                  dispatch({
+                    type: "RETURN_LOAN",
+                    payload: loan.id
+                  })
+                }
+                disabled={isLoading || loan.status === "returned"}
+              >
+                Return Book
+              </button>
 
               <hr />
             </div>
