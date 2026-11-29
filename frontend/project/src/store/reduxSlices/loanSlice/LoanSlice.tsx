@@ -10,7 +10,7 @@ interface InitialStateType {
 const initialState: InitialStateType = {
   loans: [],
   userLoans: [],
-  activeLoan: null,
+  activeLoan: null
 };
 
 const loanSlice = createSlice({
@@ -33,7 +33,16 @@ const loanSlice = createSlice({
     setActiveLoan: (state, action: PayloadAction<LoanType | null>) => {
       state.activeLoan = action.payload;
     },
-  },
+    setDeleteLoan: (state, action: PayloadAction<string | number>) => {
+      const id = String(action.payload);
+      if (id) {
+        state.loans = state.loans.filter((book) => String(book.id) !== id);
+        state.userLoans = state.userLoans.filter(
+          (book) => String(book.id) !== id
+        );
+      }
+    }
+  }
 });
 
 export const {
@@ -41,6 +50,7 @@ export const {
   setUserLoans,
   setAddLoanToUser,
   setActiveLoan,
+  setDeleteLoan
 } = loanSlice.actions;
 
 export default loanSlice.reducer;

@@ -19,9 +19,10 @@ import addBookToUser from "./routes/BookRoutes/addBookToUser.js";
 import getUserBooks from "./routes/BookRoutes/getUserBooks.js";
 import deleteUserBooks from "./routes/BookRoutes/deleteBookFromUser.js";
 // api loan
-import  LoanBook from "./routes/LoanRoutes/LoanRoutes.js";
+import LoanBook from "./routes/LoanRoutes/LoanRoutes.js";
 import myLoanRoutes from "./routes/LoanRoutes/MyLoanRoutes.js";
 import allLoanRoutes from "./routes/LoanRoutes/AllLoanRoutes.js";
+import returnLoanRoute from "./routes/LoanRoutes/ReturnLoanRoutes.js";
 ///
 const app = express();
 const PORT = Number(process.env.PORT) || 5020;
@@ -30,8 +31,8 @@ app.use(
   cors({
     origin: "http://localhost:3012",
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  }),
+    allowedHeaders: ["Content-Type", "Authorization"]
+  })
 );
 
 app.use(express.json());
@@ -39,7 +40,7 @@ app.use(express.json());
 // API test
 app.get("/api/test", (_req, res) => {
   res.json({
-    message: "API is working ",
+    message: "API is working "
   });
 });
 
@@ -62,6 +63,7 @@ app.use("/api", deleteUserBooks);
 app.use("/api", LoanBook);
 app.use("/api", myLoanRoutes);
 app.use("/api", allLoanRoutes);
+app.use("/api", returnLoanRoute);
 
 ///
 
