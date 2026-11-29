@@ -14,7 +14,7 @@ import { watchGetBookLoan } from "./LoanSaga/GetBookLoanSaga";
 import { watchGetAllLoans } from "./LoanSaga/GetAllLoansSaga";
 import { watchGetUserLoans } from "./LoanSaga/GetUserLoansSaga";
 import { watchCreateLoanToUser } from "./LoanSaga/CreateLoanToUserSaga";
-
+import { watchReturnLoan } from "./LoanSaga/returnLoanSaga";
 
 export default function* RootSaga() {
   yield all([
@@ -32,7 +32,7 @@ export default function* RootSaga() {
     watchGetUserLoans(),
     watchGetAllLoans(),
     watchGetBookLoan(),
-    watchCreateLoanToUser()
-   
+    watchCreateLoanToUser(),
+    watchReturnLoan()
   ]);
 }
