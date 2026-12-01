@@ -9,6 +9,7 @@ import userRoutes from "./routes/UserRoutes/getAllUser.js";
 import registerUser from "./routes/UserRoutes/registerUser.js";
 import getUserById from "./routes/UserRoutes/getUserById.js";
 import loginUser from "./routes/UserRoutes/loginUser.js";
+import loginUserWithGoogle from "./routes/UserRoutes/LoginWithGoogleRoutes.js";
 import deleteUser from "./routes/UserRoutes/deleteUser.js";
 import updateUser from "./routes/UserRoutes/updateUser.js";
 // import  api books
@@ -27,6 +28,10 @@ import returnLoanRoute from "./routes/LoanRoutes/ReturnLoanRoutes.js";
 const app = express();
 const PORT = Number(process.env.PORT) || 5020;
 
+app.use((_req, res, next) => {
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  next();
+});
 app.use(
   cors({
     origin: "http://localhost:3012",
@@ -48,6 +53,7 @@ app.get("/api/test", (_req, res) => {
 app.use("/api", userRoutes);
 app.use("/api", registerUser);
 app.use("/api", loginUser);
+app.use("/api", loginUserWithGoogle);
 app.use("/api", getUserById);
 app.use("/api", deleteUser);
 app.use("/api", updateUser);

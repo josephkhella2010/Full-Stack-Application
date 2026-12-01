@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import type { RootState } from "../../store/store";
 import { setLogOut } from "../../store/reduxSlices/userSlice/UserSlice";
+import { setGoogleLoginSuccess } from "../../store/reduxSlices/LoadingSlice/LoadingAndErrorSlice";
 
 export default function NavBar() {
   const navigate = useNavigate();
@@ -12,6 +13,10 @@ export default function NavBar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   // Get logged-in user and token from Redux
+  const { error, isLoading, googleLoginSuccess } = useSelector(
+    (state: RootState) => state.loadingErrorSlice
+  );
+
   const { userStoraged, token } = useSelector(
     (state: RootState) => state.userSlice.userStore
   );
@@ -58,10 +63,18 @@ export default function NavBar() {
     }
   }
 
+  useEffect(() => {
+    if (googleLoginSuccess) {
+      navigate("/", { replace: true });
+      dispatch(setGoogleLoginSuccess(false));
+    }
+  }, [googleLoginSuccess, navigate, dispatch]);
+
   // Logout function
   function handleLogout() {
     dispatch(setLogOut());
     setDropdownOpen(false);
+    dispatch(setGoogleLoginSuccess(false));
     navigate("/login");
   }
   //delete user
@@ -75,6 +88,12 @@ export default function NavBar() {
       });
     }
   };
+  // Google login
+  const handleGoogleLogin = () => {
+    dispatch({
+      type: "FETCH_GOOGLE_LOGIN_USER"
+    });
+  };
 
   console.log("token", token);
   return (
@@ -87,6 +106,17 @@ export default function NavBar() {
             <li onClick={() => navigateUrl("register")}>Register</li>
 
             <li onClick={() => navigateUrl("login")}>Login</li>
+            {/* Google login */}
+            <button
+              type="button"
+              onClick={handleGoogleLogin}
+              disabled={isLoading}
+            >
+              {isLoading ? "Please wait..." : "Sign in with Google"}
+            </button>
+
+            {/* Error message */}
+            {error && <p className="error-message">{error}</p>}
           </>
         ) : (
           <div className="user-menu">
