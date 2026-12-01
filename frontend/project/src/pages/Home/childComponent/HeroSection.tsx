@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { createUseStyles } from "react-jss";
-import { useAuth } from "../../../hooks/useAuth";
+import { useAuth } from "../../../utilities/IsLoggedFunction";
 
 const useStyles = createUseStyles({
   container: {
@@ -30,7 +30,8 @@ const useStyles = createUseStyles({
     fontWeight: 700,
     lineHeight: 1.15,
     marginBottom: "25px",
-    letterSpacing: "-1.5px"
+    letterSpacing: "-1.5px",
+    color: "#70a776"
   },
 
   description: {
@@ -109,7 +110,7 @@ function HeroSection() {
         </p>
 
         <div className={classes.buttons}>
-          {isLogged ? (
+          {isLoggedIn ? (
             <>
               <Link className={classes.button} to="/books">
                 Browse Library

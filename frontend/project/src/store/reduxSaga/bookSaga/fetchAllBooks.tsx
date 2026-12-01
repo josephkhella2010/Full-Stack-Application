@@ -8,7 +8,7 @@ import {
   setLoading,
   setError,
   setSuccess,
-  setClearLoading,
+  setClearLoading
 } from "../../reduxSlices/LoadingSlice/LoadingAndErrorSlice";
 
 import { apiRequest } from "../../../utilities/HeaderFunction";
@@ -42,7 +42,7 @@ const getBooksRequest = (token: string, params?: BookQuery) => {
     endpoint: "",
     method: "GET",
     token,
-    params,
+    params
   });
 };
 
@@ -53,7 +53,7 @@ function* fetchBooksSaga(action: PayloadAction<BookQuery | undefined>) {
 
     // Get Firebase token from Redux store
     const token: string | null = yield select(
-      (state: RootState) => state.userSlice.userStore.token,
+      (state: RootState) => state.userSlice.userStore.token
     );
 
     if (!token) {
@@ -64,7 +64,7 @@ function* fetchBooksSaga(action: PayloadAction<BookQuery | undefined>) {
     const response: GetBooksResponse = yield call(
       getBooksRequest,
       token,
-      action.payload,
+      action.payload
     );
 
     // Save books in Redux

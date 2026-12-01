@@ -12,11 +12,13 @@ export default function HomePage() {
   return <div>HomePage</div>;
 }
  */
-import HeroSection from "./HeroSection/HeroSection";
-import HowItWorks from "./HowItWorks/HowItWorks";
-import FeaturedBooks from "./FeaturedBooks/FeaturedBooks";
-import WhyChooseUs from "./WhyChooseUs/WhyChooseUs";
-import JoinLibrary from "./JoinLibrary/JoinLibrary";
+
+import FeaturedBooks from "./childComponent/FeaturedBooks";
+import HeroSection from "./childComponent/HeroSection";
+import HowItWorks from "./childComponent/HowItWorks";
+import JoinLibrary from "./childComponent/JoinLibrary";
+import WhyChooseUs from "./childComponent/WhyChooseUs";
+
 
 function HomePage() {
   return (
