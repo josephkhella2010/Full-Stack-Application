@@ -19,7 +19,6 @@ import HowItWorks from "./childComponent/HowItWorks";
 import JoinLibrary from "./childComponent/JoinLibrary";
 import WhyChooseUs from "./childComponent/WhyChooseUs";
 
-
 function HomePage() {
   return (
     <>
