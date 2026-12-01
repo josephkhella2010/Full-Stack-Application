@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+/* import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../../store/store";
 
@@ -11,3 +11,23 @@ export default function HomePage() {
   }, [dispatch]);
   return <div>HomePage</div>;
 }
+ */
+import HeroSection from "./HeroSection/HeroSection";
+import HowItWorks from "./HowItWorks/HowItWorks";
+import FeaturedBooks from "./FeaturedBooks/FeaturedBooks";
+import WhyChooseUs from "./WhyChooseUs/WhyChooseUs";
+import JoinLibrary from "./JoinLibrary/JoinLibrary";
+
+function HomePage() {
+  return (
+    <>
+      <HeroSection />
+      <HowItWorks />
+      <FeaturedBooks />
+      <WhyChooseUs />
+      <JoinLibrary />
+    </>
+  );
+}
+
+export default HomePage;
