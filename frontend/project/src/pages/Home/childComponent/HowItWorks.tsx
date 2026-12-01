@@ -1,5 +1,7 @@
 import { createUseStyles } from "react-jss";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../../utilities/IsLoggedFunction";
+import { toast } from "react-toastify";
 
 const useStyles = createUseStyles({
   container: {
@@ -101,29 +103,40 @@ const useStyles = createUseStyles({
   }
 });
 
+const steps = [
+  {
+    number: "01",
+    title: "Explore Books",
+    description:
+      "Discover our collection of books. Browse different genres and find your next favorite story."
+  },
+  {
+    number: "02",
+    title: "Borrow a Book",
+    description:
+      "Choose the book you love and borrow it. Your borrowed books will be saved in your personal library."
+  },
+  {
+    number: "03",
+    title: "Enjoy Reading",
+    description:
+      "Enjoy your reading experience and keep track of your borrowed books and return dates."
+  }
+];
+
 function HowItWorks() {
   const classes = useStyles();
 
-  const steps = [
-    {
-      number: "01",
-      title: "Explore Books",
-      description:
-        "Discover our collection of books. Browse different genres and find your next favorite story."
-    },
-    {
-      number: "02",
-      title: "Borrow a Book",
-      description:
-        "Choose the book you love and borrow it. Your borrowed books will be saved in your personal library."
-    },
-    {
-      number: "03",
-      title: "Enjoy Reading",
-      description:
-        "Enjoy your reading experience and keep track of your borrowed books and return dates."
+  const { isLoggedIn } = useAuth();
+  const navigate = useNavigate();
+
+  const handleBrowseBooks = () => {
+    if (isLoggedIn) {
+      navigate("/books");
+    } else {
+      toast.info("Please log in to browse the library.");
     }
-  ];
+  };
 
   return (
     <section className={classes.container}>
@@ -145,9 +158,9 @@ function HowItWorks() {
         ))}
       </div>
 
-      <Link to="/books" className={classes.exploreButton}>
+      <button className={classes.exploreButton} onClick={handleBrowseBooks}>
         Explore Our Library
-      </Link>
+      </button>
     </section>
   );
 }
