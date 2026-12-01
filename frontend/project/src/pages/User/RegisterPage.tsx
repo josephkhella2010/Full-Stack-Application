@@ -106,8 +106,6 @@ export default RegisterPage;
 
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 import type { RootState, AppDispatch } from "../../store/store";
 
@@ -115,7 +113,7 @@ function RegisterPage() {
   const dispatch = useDispatch<AppDispatch>();
 
   const { isLoading } = useSelector(
-    (state: RootState) => state.loadingErrorSlice,
+    (state: RootState) => state.loadingErrorSlice
   );
 
   const [formData, setFormData] = useState({
@@ -123,7 +121,7 @@ function RegisterPage() {
     lastname: "",
     username: "",
     email: "",
-    password: "",
+    password: ""
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -131,7 +129,7 @@ function RegisterPage() {
 
     setFormData((previous) => ({
       ...previous,
-      [name]: value,
+      [name]: value
     }));
   };
 
@@ -140,14 +138,12 @@ function RegisterPage() {
 
     dispatch({
       type: "FETCH_REGISTER_USER",
-      payload: formData,
+      payload: formData
     });
   };
 
   return (
     <div>
-      <ToastContainer position="top-right" autoClose={3000} />
-
       <h1>Create an account</h1>
 
       <form onSubmit={handleRegister}>
