@@ -5,6 +5,7 @@ interface LoadingErrorType {
   error: string | null;
   fields: string[];
   isSuccess: boolean;
+  googleLoginSuccess: boolean;
 }
 
 const initialState: LoadingErrorType = {
@@ -12,6 +13,7 @@ const initialState: LoadingErrorType = {
   error: null,
   fields: [],
   isSuccess: false,
+  googleLoginSuccess: false
 };
 
 const LoadAndErrorSlice = createSlice({
@@ -36,9 +38,18 @@ const LoadAndErrorSlice = createSlice({
     setSuccess: (state, action: PayloadAction<boolean>) => {
       state.isSuccess = action.payload;
     },
-  },
+    setGoogleLoginSuccess: (state, action) => {
+      state.googleLoginSuccess = action.payload;
+    }
+  }
 });
-export const { setLoading, setError, setClearLoading, setFields, setSuccess } =
-  LoadAndErrorSlice.actions;
+export const {
+  setLoading,
+  setError,
+  setClearLoading,
+  setFields,
+  setSuccess,
+  setGoogleLoginSuccess
+} = LoadAndErrorSlice.actions;
 
 export default LoadAndErrorSlice.reducer;
