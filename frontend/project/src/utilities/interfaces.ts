@@ -1,3 +1,6 @@
+import type { Dispatch, SetStateAction } from "react";
+import type { RootState } from "../store/store";
+
 export interface UserType {
   id: number;
   firebaseUid: string;
@@ -31,4 +34,22 @@ export interface LoanType {
   updatedAt: string;
   book?: BookType;
   user?: UserType;
+}
+
+export interface NavBarProps {
+  isLoggedIn: boolean;
+  userStoraged: RootState["userSlice"]["userStore"]["userStoraged"];
+  initials: string;
+  error: string | null;
+  isLoading: boolean;
+  dropdownOpen: boolean;
+  setDropdownOpen: Dispatch<SetStateAction<boolean>>;
+  mobileMenuOpen: boolean;
+  setMobileMenuOpen: Dispatch<SetStateAction<boolean>>;
+  navigateUrl: (route: string) => void;
+  handleLogout: () => void;
+  handleDeleteAccount: () => void;
+  handleGoogleLogin: () => void;
+  handleUserInfo: () => void;
+  handleUpdateAccount: () => void;
 }
