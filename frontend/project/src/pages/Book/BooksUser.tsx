@@ -93,7 +93,8 @@ const useStyles = createUseStyles({
     minHeight: "100vh",
     padding: "55px 24px",
     background: "linear-gradient(135deg, #f4f1e8 0%, #e8eee8 100%)",
-    boxSizing: "border-box"
+    boxSizing: "border-box",
+    paddingTop: "120px"
   },
   container: {
     maxWidth: "1150px",
@@ -215,6 +216,9 @@ const useStyles = createUseStyles({
   error: {
     color: "#a33d32",
     backgroundColor: "#fff0ed"
+  },
+  messageContainer: {
+    paddingTop: "60px"
   }
 });
 
@@ -259,9 +263,11 @@ export default function BooksUser() {
 
   if (userBooks.length === 0) {
     return (
-      <p className={classes.message}>
-        You haven't added any books to your library yet.
-      </p>
+      <div className={classes.messageContainer}>
+        <p className={classes.message}>
+          You haven't added any books to your library yet.
+        </p>
+      </div>
     );
   }
 

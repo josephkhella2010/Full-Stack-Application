@@ -105,7 +105,8 @@ const useStyles = createUseStyles({
     minHeight: "100vh",
     padding: "55px 24px",
     background: "linear-gradient(135deg, #f4f1e8 0%, #e8eee8 100%)",
-    boxSizing: "border-box"
+    boxSizing: "border-box",
+    paddingTop: "120px"
   },
   container: {
     maxWidth: "1100px",
