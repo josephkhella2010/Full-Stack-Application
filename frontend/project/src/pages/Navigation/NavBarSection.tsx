@@ -14,7 +14,8 @@ const useStyles = createUseStyles({
     position: "fixed",
     top: "0px",
     left: 0,
-    width: "100%"
+    width: "100%",
+    zIndex: 1000
   }
 });
 export default function NavBarSection() {

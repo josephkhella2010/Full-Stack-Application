@@ -13,14 +13,20 @@ export default function HomePage() {
 }
  */
 
+import { useSelector } from "react-redux";
+import type { RootState } from "../../store/store";
 import FeaturedBooks from "./childComponent/FeaturedBooks";
 import HeroSection from "./childComponent/HeroSection";
 import HowItWorks from "./childComponent/HowItWorks";
 import JoinLibrary from "./childComponent/JoinLibrary";
 import WhyChooseUs from "./childComponent/WhyChooseUs";
 
-
 function HomePage() {
+  const userStore = useSelector(
+    (state: RootState) => state.userSlice.userStore
+  );
+  const token = userStore?.token;
+  console.log("token", token);
   return (
     <>
       <HeroSection />
