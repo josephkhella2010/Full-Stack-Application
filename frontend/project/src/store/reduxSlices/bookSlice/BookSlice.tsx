@@ -10,7 +10,7 @@ interface InitialStateType {
 const initialState: InitialStateType = {
   books: [],
   bookById: null,
-  userBooks: [],
+  userBooks: []
 };
 
 const bookSlice = createSlice({
@@ -36,7 +36,7 @@ const bookSlice = createSlice({
     setDeleteUserToBook: (state, action: PayloadAction<string>) => {
       // Remove book from user's library
       state.userBooks = state.userBooks.filter(
-        (book) => String(book.id) !== String(action.payload),
+        (book) => String(book.id) !== String(action.payload)
       );
 
       // Update currently selected book
@@ -51,10 +51,10 @@ const bookSlice = createSlice({
       state.books = state.books.map((book) =>
         String(book.id) === String(action.payload)
           ? { ...book, userId: null }
-          : book,
+          : book
       );
-    },
-  },
+    }
+  }
 });
 
 export const {
@@ -62,7 +62,7 @@ export const {
   setBookById,
   setBooksUser,
   setAddUserToBook,
-  setDeleteUserToBook,
+  setDeleteUserToBook
 } = bookSlice.actions;
 
 export default bookSlice.reducer;

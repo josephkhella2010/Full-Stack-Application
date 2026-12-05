@@ -20,6 +20,8 @@ export interface BookType {
   description: string;
   imgs: string[];
   userId: null | string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface LoanType {

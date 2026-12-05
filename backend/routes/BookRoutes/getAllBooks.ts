@@ -16,20 +16,14 @@ router.get("/books", firebaseAuth, async (req, res) => {
       return res.status(400).json({
         success: false,
         message: "Invalid query parameters",
-        errors: validation.error.flatten(),
+        errors: validation.error.flatten()
       });
     }
 
     const { title, sortBy, dateOrder, titleOrder } = validation.data;
 
     // Search by title
-    const where = title
-      ? {
-        title: {
-          [Op.iLike]: `%${title}%`,
-        },
-      }
-      : {};
+    const where = title ? { title: { [Op.iLike]: `%${title}%` } } : {};
 
     // Sort using only the selected sorting method
     const order: Order =
@@ -40,21 +34,21 @@ router.get("/books", firebaseAuth, async (req, res) => {
     // Fetch books
     const books = await Book.findAll({
       where,
-      order,
+      order
     });
 
     return res.status(200).json({
       success: true,
       message: "Books fetched successfully",
       count: books.length,
-      books,
+      books
     });
   } catch (error) {
     console.error("Get books error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Failed to fetch books",
+      message: "Failed to fetch books"
     });
   }
 });
