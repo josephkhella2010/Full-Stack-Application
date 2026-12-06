@@ -3,7 +3,7 @@ import type { BookType } from "../../../utilities/interfaces";
 
 interface InitialStateType {
   books: BookType[];
-  bookById: null | BookType;
+  bookById: BookType | null;
   userBooks: BookType[];
 }
 
@@ -21,38 +21,33 @@ const bookSlice = createSlice({
     setBooks: (state, action: PayloadAction<BookType[]>) => {
       state.books = action.payload;
     },
+
     setBookById: (state, action: PayloadAction<BookType>) => {
       state.bookById = action.payload;
     },
+
     setBooksUser: (state, action: PayloadAction<BookType[]>) => {
       state.userBooks = action.payload;
     },
+
     setAddUserToBook: (state, action: PayloadAction<BookType>) => {
-      state.userBooks.push(action.payload);
-      if (state.bookById?.id === action.payload.id) {
-        state.bookById = action.payload;
+      const alreadyExists = state.userBooks.some(
+        (book) => String(book.id) === String(action.payload.id)
+      );
+
+      if (!alreadyExists) {
+        state.userBooks.push(action.payload);
       }
     },
+
     setDeleteUserToBook: (state, action: PayloadAction<string>) => {
-      // Remove book from user's library
       state.userBooks = state.userBooks.filter(
         (book) => String(book.id) !== String(action.payload)
       );
+    },
 
-      // Update currently selected book
-      if (
-        state.bookById &&
-        String(state.bookById.id) === String(action.payload)
-      ) {
-        state.bookById.userId = null;
-      }
-
-      // Update all books
-      state.books = state.books.map((book) =>
-        String(book.id) === String(action.payload)
-          ? { ...book, userId: null }
-          : book
-      );
+    clearUserBooks: (state) => {
+      state.userBooks = [];
     }
   }
 });
@@ -62,7 +57,8 @@ export const {
   setBookById,
   setBooksUser,
   setAddUserToBook,
-  setDeleteUserToBook
+  setDeleteUserToBook,
+  clearUserBooks
 } = bookSlice.actions;
 
 export default bookSlice.reducer;

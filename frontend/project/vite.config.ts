@@ -8,11 +8,14 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 3012,
     watch: {
-      usePolling: true,
+      usePolling: true
     },
+    headers: {
+      "Cross-Origin-Opener-Policy": "same-origin-allow-popups"
+    }
   },
 
   build: {
-    outDir: "build",
-  },
+    outDir: "build"
+  }
 });

@@ -55,3 +55,22 @@ export interface NavBarProps {
   handleUserInfo: () => void;
   handleUpdateAccount: () => void;
 }
+export interface ReturnedBookType {
+  returnedBookId: number;
+  book: {
+    id: number;
+    title: string;
+    author: string;
+  } | null;
+  username: string;
+  person: string;
+  borrowedAt: string;
+  dueDate: string;
+  returnedAt: string;
+}
+
+export interface GetAllReturnedBooksResponse {
+  success: boolean;
+  count: number;
+  returnedBooks: ReturnedBookType[];
+}

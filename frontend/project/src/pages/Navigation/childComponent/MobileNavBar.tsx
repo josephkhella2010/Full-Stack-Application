@@ -298,6 +298,12 @@ export default function MobileNavBar({
             >
               My Loans
             </button>
+            <button
+              className={classes.link}
+              onClick={() => navigateUrl("returned-books")}
+            >
+              Returned Books
+            </button>
 
             <p className={classes.sectionTitle}>Settings</p>
 

@@ -11,7 +11,6 @@ import {
 const router = Router();
 
 // GET /api/my-loans
-// Get all loans belonging to the logged-in user
 
 router.get("/my-loans", firebaseAuth, async (req, res) => {
   try {

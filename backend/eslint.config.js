@@ -6,7 +6,7 @@ import stylistic from "@stylistic/eslint-plugin";
 
 export default [
   {
-    ignores: ["node_modules/**", "dist/**"],
+    ignores: ["node_modules/**", "dist/**"]
   },
 
   js.configs.recommended,
@@ -16,12 +16,12 @@ export default [
     files: ["**/*.ts", "**/*.tsx"],
 
     languageOptions: {
-      globals: globals.node,
+      globals: globals.node
     },
 
     plugins: {
       "unused-imports": unusedImports,
-      "@stylistic": stylistic,
+      "@stylistic": stylistic
     },
 
     rules: {
@@ -36,8 +36,8 @@ export default [
           varsIgnorePattern: "^_",
           caughtErrors: "all",
           caughtErrorsIgnorePattern: "^_",
-          destructuredArrayIgnorePattern: "^_",
-        },
+          destructuredArrayIgnorePattern: "^_"
+        }
       ],
 
       // Unused imports
@@ -49,10 +49,19 @@ export default [
       // Formatting
       "@stylistic/semi": ["error", "always"],
       "@stylistic/quotes": ["error", "double"],
-      "@stylistic/indent": ["error", 2],
+      "@stylistic/indent": [
+        "error",
+        2,
+        {
+          SwitchCase: 1,
+          flatTernaryExpressions: false,
+          offsetTernaryExpressions: false,
+          ignoredNodes: ["ConditionalExpression"]
+        }
+      ],
 
       // Allow console methods
-      "no-console": "off",
-    },
-  },
+      "no-console": "off"
+    }
+  }
 ];

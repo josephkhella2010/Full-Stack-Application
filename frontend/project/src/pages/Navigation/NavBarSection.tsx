@@ -26,7 +26,7 @@ export default function NavBarSection() {
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 820);
 
   const { error, isLoading, googleLoginSuccess } = useSelector(
     (state: RootState) => state.loadingErrorSlice
@@ -69,6 +69,11 @@ export default function NavBarSection() {
       case "loan":
         navigate("/my-loans");
         break;
+
+      case "returned-books":
+        navigate("/returned-books");
+        break;
+
       default:
         break;
     }
@@ -82,7 +87,7 @@ export default function NavBarSection() {
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
+      const mobile = window.innerWidth <= 820;
       setIsMobile(mobile);
 
       if (!mobile) {
@@ -123,6 +128,7 @@ export default function NavBarSection() {
       });
 
       setMobileMenuOpen(false);
+      navigate("/login");
     }
   };
 
