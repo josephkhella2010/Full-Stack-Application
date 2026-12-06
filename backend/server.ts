@@ -64,7 +64,6 @@ app.use("/api", getAllBooks);
 app.use("/api", getBookById);
 app.use("/api", createBook);
 app.use("/api", addBookToUser);
-app.use("/api", addBookToUser);
 app.use("/api", getUserBooks);
 app.use("/api", deleteUserBooks);
 // Loan Routes
@@ -76,7 +75,19 @@ app.use("/api", GetAllReturnLoanBooksRoute);
 
 ///
 
-app.listen(PORT, "0.0.0.0", async () => {
-  console.log(`Server running on port ${PORT}`);
+
+export { app };
+
+// Start the actual server separately
+export async function startServer() {
   await connectDatabase();
-});
+
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+// Do not start the server during tests
+if (process.env.NODE_ENV !== "test") {
+  startServer();
+}
