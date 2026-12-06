@@ -23,6 +23,12 @@ CREATE TABLE users (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
+-- =====================================================
+-- get all users
+-- =====================================================
+
+SELECT * FROM public.users
+ORDER BY id ASC;
 
 -- =====================================================
 -- 2. BOOKS TABLE
@@ -46,6 +52,13 @@ CREATE TABLE books (
 );
 
 -- =====================================================
+-- get all  books
+-- =====================================================
+
+SELECT * FROM public.books
+ORDER BY id ASC 
+
+-- =====================================================
 -- 3. bookUsers TABLE
 -- =====================================================
 
@@ -64,6 +77,11 @@ CREATE TABLE IF NOT EXISTS public.user_books (
         ON DELETE CASCADE
 );
 
+-- =====================================================
+-- get all  bookUsers
+-- =====================================================
+SELECT * FROM public.user_books
+ORDER BY id ASC 
 
 -- =====================================================
 -- 4. LOANS TABLE
@@ -95,6 +113,12 @@ CREATE TABLE loans (
         ON DELETE CASCADE
 );
 
+-- =====================================================
+-- get all  loans
+-- =====================================================
+
+SELECT * FROM public.loans
+ORDER BY id ASC 
 
 -- =====================================================
 -- 5. RETURNED_BOOKS TABLE
@@ -117,6 +141,16 @@ CREATE TABLE public.returned_books (
         REFERENCES public.users("firebaseUid")
         ON DELETE SET NULL
 );
+
+
+
+
+-- =====================================================
+-- get all returned_books
+-- =====================================================
+
+SELECT * FROM public.returned_books
+ORDER BY id ASC 
 
 
 -- =====================================================
