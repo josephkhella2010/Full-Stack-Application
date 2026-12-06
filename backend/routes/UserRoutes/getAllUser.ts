@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { adminAuth } from "../../config/firebaseAdmin.js";
 import { User } from "../../models/UserSchema.js";
-//import firebaseAuth from "../../middleware/firebaseAuth.js";
+import firebaseAuth from "../../middleware/firebaseAuth.js";
 
 const router = Router();
 
-router.get("/users", async (_req, res) => {
+router.get("/users", firebaseAuth, async (_req, res) => {
   try {
     const firebaseResult = await adminAuth.listUsers(1000);
 
@@ -18,13 +18,13 @@ router.get("/users", async (_req, res) => {
         "username",
         "email",
         "createdAt",
-        "updatedAt",
-      ],
+        "updatedAt"
+      ]
     });
 
     const users = firebaseResult.users.map((firebaseUser) => {
       const profile = databaseUsers.find(
-        (dbUser) => dbUser.get("firebaseUid") === firebaseUser.uid,
+        (dbUser) => dbUser.get("firebaseUid") === firebaseUser.uid
       );
 
       return {
@@ -36,21 +36,21 @@ router.get("/users", async (_req, res) => {
         email: firebaseUser.email ?? null,
         emailVerified: firebaseUser.emailVerified,
         createdAt: profile?.get("createdAt") ?? null,
-        updatedAt: profile?.get("updatedAt") ?? null,
+        updatedAt: profile?.get("updatedAt") ?? null
       };
     });
 
     return res.status(200).json({
       success: true,
       count: users.length,
-      users,
+      users
     });
   } catch (error) {
     console.error("Get all users error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Failed to retrieve users",
+      message: "Failed to retrieve users"
     });
   }
 });
