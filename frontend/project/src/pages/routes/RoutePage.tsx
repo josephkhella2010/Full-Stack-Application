@@ -11,6 +11,7 @@ import MyLoansPage from "../LoansPage/MyLoansPage";
 import { ToastContainer } from "react-toastify";
 import NavBarSection from "../Navigation/NavBarSection";
 import { createUseStyles } from "react-jss";
+import ReturnedBooksPage from "../Book/ReturnedBooksPage";
 
 const useStyles = createUseStyles({
   mainWrapper: {
@@ -38,6 +39,7 @@ export default function RoutePage() {
           <Route path="/book/:id" element={<BookInfoPage />} />
           <Route path="/my-library" element={<BooksUser />} />
           <Route path="/my-loans" element={<MyLoansPage />} />
+          <Route path="/returned-books" element={<ReturnedBooksPage />} />
         </Routes>
       </div>
     </Router>

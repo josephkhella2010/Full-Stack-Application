@@ -12,7 +12,7 @@ import {
   setLoading,
   setError,
   setSuccess,
-  setClearLoading,
+  setClearLoading
 } from "../../reduxSlices/LoadingSlice/LoadingAndErrorSlice";
 
 interface DeleteUserBookResponse {
@@ -20,21 +20,26 @@ interface DeleteUserBookResponse {
   message: string;
 }
 
-const deleteUserBookRequest = (bookId: string, token: string) => {
+const deleteUserBookRequest = (
+  bookId: string,
+  token: string
+): Promise<DeleteUserBookResponse> => {
   return apiRequest({
     api: "my-library/",
     endpoint: `${bookId}`,
     method: "DELETE",
-    token,
+    token
   });
 };
 
 function* deleteUserBookSaga(action: PayloadAction<string>) {
   try {
     yield put(setLoading());
+    yield put(setError(null));
+    yield put(setSuccess(false));
 
     const token: string | null = yield select(
-      (state: RootState) => state.userSlice.userStore.token,
+      (state: RootState) => state.userSlice.userStore.token
     );
 
     if (!token) {
@@ -44,19 +49,22 @@ function* deleteUserBookSaga(action: PayloadAction<string>) {
     const response: DeleteUserBookResponse = yield call(
       deleteUserBookRequest,
       action.payload,
-      token,
+      token
     );
 
-    if (response.success) {
-      yield put(setDeleteUserToBook(action.payload));
-      yield put(setSuccess(true));
-      toast.success(
-        response.message || "Book removed from your library successfully",
-      );
+    if (!response.success) {
+      throw new Error(response.message || "Failed to remove book");
     }
 
-    yield put(setClearLoading());
-  } catch (error) {
+    // Remove only from the logged-in user's library
+    yield put(setDeleteUserToBook(action.payload));
+
+    yield put(setSuccess(true));
+
+    toast.success(
+      response.message || "Book removed from your library successfully"
+    );
+  } catch (error: unknown) {
     let message = "Failed to remove book from your library";
 
     if (axios.isAxiosError(error)) {
@@ -66,8 +74,10 @@ function* deleteUserBookSaga(action: PayloadAction<string>) {
     }
 
     yield put(setError(message));
-    toast.error(message);
+    yield put(setSuccess(false));
 
+    toast.error(message);
+  } finally {
     yield put(setClearLoading());
   }
 }

@@ -1,70 +1,75 @@
 import { Router } from "express";
-import { Book } from "../../models/BookSchema.js";
+import { UserBook } from "../../models/UserBookSchema.js";
 
 import {
   firebaseAuth,
-  type AuthRequest,
+  type AuthRequest
 } from "../../middleware/firebaseAuth.js";
 
 import { UserIdSchema } from "../../zodValidation/BookSchema.js";
 
 const router = Router();
 
-// GET books belonging to a specific user
+// GET books belonging to the logged-in user
 router.get("/books/user/:uid", firebaseAuth, async (req, res) => {
   try {
-    // 1. Validate Firebase UID from URL
     const validation = UserIdSchema.safeParse(req.params);
 
     if (!validation.success) {
       return res.status(400).json({
         success: false,
         message: "Invalid user ID",
-        errors: validation.error.flatten(),
+        errors: validation.error.flatten()
       });
     }
 
     const { uid } = validation.data;
 
-    // 2. Get logged-in user's Firebase UID from token
     const loggedInUserId = (req as AuthRequest).auth?.payload.sub;
 
     if (!loggedInUserId) {
       return res.status(401).json({
         success: false,
-        message: "User authentication failed",
+        message: "User authentication failed"
       });
     }
 
-    // 3. Check that the requested UID belongs to logged-in user
     if (uid !== loggedInUserId) {
       return res.status(403).json({
         success: false,
-        message: "You can only access your own books",
+        message: "You can only access your own books"
       });
     }
 
-    // 4. Find books belonging to this user
-    const books = await Book.findAll({
+    const userBooks = await UserBook.findAll({
       where: {
-        userId: uid,
+        userId: loggedInUserId
       },
-      order: [["createdAt", "DESC"]],
+      include: [
+        {
+          association: "book",
+          required: true
+        }
+      ],
+      order: [["createdAt", "DESC"]]
     });
 
-    // 5. Return books
+    const books = userBooks.map((userBook) => {
+      return userBook.get("book");
+    });
+
     return res.status(200).json({
       success: true,
       message: "User books fetched successfully",
       count: books.length,
-      books,
+      books
     });
   } catch (error) {
     console.error("Get user books error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Failed to fetch user books",
+      message: "Failed to fetch user books"
     });
   }
 });

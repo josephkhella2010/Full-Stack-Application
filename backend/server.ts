@@ -24,14 +24,11 @@ import LoanBook from "./routes/LoanRoutes/LoanRoutes.js";
 import myLoanRoutes from "./routes/LoanRoutes/MyLoanRoutes.js";
 import allLoanRoutes from "./routes/LoanRoutes/AllLoanRoutes.js";
 import returnLoanRoute from "./routes/LoanRoutes/ReturnLoanRoutes.js";
+import GetAllReturnLoanBooksRoute from "./routes/LoanRoutes/GetAllReturnedBooksRoutes.js";
 ///
 const app = express();
 const PORT = Number(process.env.PORT) || 5020;
 
-app.use((_req, res, next) => {
-  res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
-  next();
-});
 app.use(
   cors({
     origin: "http://localhost:3012",
@@ -39,6 +36,11 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"]
   })
 );
+
+app.use((_req, res, next) => {
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  next();
+});
 
 app.use(express.json());
 
@@ -70,6 +72,7 @@ app.use("/api", LoanBook);
 app.use("/api", myLoanRoutes);
 app.use("/api", allLoanRoutes);
 app.use("/api", returnLoanRoute);
+app.use("/api", GetAllReturnLoanBooksRoute);
 
 ///
 

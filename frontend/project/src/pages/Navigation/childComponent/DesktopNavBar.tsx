@@ -225,6 +225,9 @@ export default function DesktopNavBar({
             >
               My Loans
             </button>
+            <button className={classes.link} onClick={() => navigateUrl("returned-books")}>
+              Returned Books
+            </button>
 
             <div className={classes.profileWrapper}>
               <button

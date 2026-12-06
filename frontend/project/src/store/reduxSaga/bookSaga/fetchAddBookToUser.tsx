@@ -12,7 +12,7 @@ import {
   setLoading,
   setError,
   setSuccess,
-  setClearLoading,
+  setClearLoading
 } from "../../reduxSlices/LoadingSlice/LoadingAndErrorSlice";
 
 import type { BookType } from "../../../utilities/interfaces";
@@ -28,22 +28,26 @@ interface AddBookToUserResponse {
   book: BookType;
 }
 
-const addBookToUserRequest = (token: string, body: AddBookToUserPayload) => {
+const addBookToUserRequest = (
+  token: string,
+  body: AddBookToUserPayload
+): Promise<AddBookToUserResponse> => {
   return apiRequest({
     api: "add-user-book",
     endpoint: "",
     method: "POST",
     token,
-    body,
+    body
   });
 };
 
 function* addBookToUserSaga(action: PayloadAction<AddBookToUserPayload>) {
   try {
     yield put(setLoading());
+    yield put(setError(null));
 
     const token: string | null = yield select(
-      (state: RootState) => state.userSlice.userStore.token,
+      (state: RootState) => state.userSlice.userStore.token
     );
 
     if (!token) {
@@ -53,17 +57,15 @@ function* addBookToUserSaga(action: PayloadAction<AddBookToUserPayload>) {
     const response: AddBookToUserResponse = yield call(
       addBookToUserRequest,
       token,
-      action.payload,
+      action.payload
     );
 
     yield put(setAddUserToBook(response.book));
     yield put(setSuccess(true));
 
-    toast.success("Book added to your library!");
-
-    yield put(setClearLoading());
-  } catch (error) {
-    let message = "Failed to add book to your account";
+    toast.success(response.message || "Book added to your library!");
+  } catch (error: unknown) {
+    let message = "Failed to add book to your library";
 
     if (axios.isAxiosError(error)) {
       message = error.response?.data?.message || message;
@@ -72,9 +74,10 @@ function* addBookToUserSaga(action: PayloadAction<AddBookToUserPayload>) {
     }
 
     yield put(setError(message));
+    yield put(setSuccess(false));
 
     toast.error(message);
-
+  } finally {
     yield put(setClearLoading());
   }
 }

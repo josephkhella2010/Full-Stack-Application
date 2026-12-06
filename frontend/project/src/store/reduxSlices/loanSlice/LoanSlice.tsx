@@ -1,16 +1,19 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { LoanType } from "../../../utilities/interfaces";
+
+import type { LoanType, ReturnedBookType } from "../../../utilities/interfaces";
 
 interface InitialStateType {
   loans: LoanType[];
   userLoans: LoanType[];
   activeLoan: LoanType | null;
+  returnedBooks: ReturnedBookType[];
 }
 
 const initialState: InitialStateType = {
   loans: [],
   userLoans: [],
-  activeLoan: null
+  activeLoan: null,
+  returnedBooks: []
 };
 
 const loanSlice = createSlice({
@@ -33,14 +36,25 @@ const loanSlice = createSlice({
     setActiveLoan: (state, action: PayloadAction<LoanType | null>) => {
       state.activeLoan = action.payload;
     },
+
     setDeleteLoan: (state, action: PayloadAction<string | number>) => {
       const id = String(action.payload);
+
       if (id) {
-        state.loans = state.loans.filter((book) => String(book.id) !== id);
+        state.loans = state.loans.filter((loan) => String(loan.id) !== id);
+
         state.userLoans = state.userLoans.filter(
-          (book) => String(book.id) !== id
+          (loan) => String(loan.id) !== id
         );
+
+        if (String(state.activeLoan?.id) === id) {
+          state.activeLoan = null;
+        }
       }
+    },
+
+    setReturnedBooks: (state, action: PayloadAction<ReturnedBookType[]>) => {
+      state.returnedBooks = action.payload;
     }
   }
 });
@@ -50,7 +64,8 @@ export const {
   setUserLoans,
   setAddLoanToUser,
   setActiveLoan,
-  setDeleteLoan
+  setDeleteLoan,
+  setReturnedBooks
 } = loanSlice.actions;
 
 export default loanSlice.reducer;
