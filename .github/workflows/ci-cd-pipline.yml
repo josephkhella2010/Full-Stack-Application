@@ -79,7 +79,7 @@ jobs:
         run: npm run lint
         working-directory: ./frontend/project
 
-      - name: Backend tests
+      - name: frontend tests
         run: npm run test
         working-directory: ./frontend/project
 
