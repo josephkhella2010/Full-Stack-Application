@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 import { Loan } from "../../models/LoanSchema.js";
 import { Book } from "../../models/BookSchema.js";
@@ -6,12 +5,12 @@ import { User } from "../../models/UserSchema.js";
 
 import {
   createLoanSchema,
-  loanBookIdSchema,
+  loanBookIdSchema
 } from "../../zodValidation/LoanSchema.js";
 
 import {
   firebaseAuth,
-  type AuthRequest,
+  type AuthRequest
 } from "../../middleware/firebaseAuth.js";
 
 const router = Router();
@@ -26,7 +25,7 @@ router.get("/loans/book/:bookId", firebaseAuth, async (req, res) => {
       return res.status(400).json({
         success: false,
         message: "Invalid book ID",
-        errors: validation.error.flatten(),
+        errors: validation.error.flatten()
       });
     }
 
@@ -38,7 +37,7 @@ router.get("/loans/book/:bookId", firebaseAuth, async (req, res) => {
     if (!book) {
       return res.status(404).json({
         success: false,
-        message: "Book not found",
+        message: "Book not found"
       });
     }
 
@@ -46,23 +45,23 @@ router.get("/loans/book/:bookId", firebaseAuth, async (req, res) => {
     const activeLoan = await Loan.findOne({
       where: {
         bookId,
-        status: "active",
+        status: "active"
       },
-      attributes: ["id", "bookId", "userId", "status", "loanDate", "dueDate"],
+      attributes: ["id", "bookId", "userId", "status", "loanDate", "dueDate"]
     });
 
     return res.status(200).json({
       success: true,
       message: "Book loan status fetched successfully",
       alreadyLoaned: Boolean(activeLoan),
-      loan: activeLoan,
+      loan: activeLoan
     });
   } catch (error) {
     console.error("Get book loan status error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Failed to fetch book loan status",
+      message: "Failed to fetch book loan status"
     });
   }
 });
@@ -77,7 +76,7 @@ router.post("/loans", firebaseAuth, async (req, res) => {
       return res.status(400).json({
         success: false,
         message: "Invalid loan information",
-        errors: validation.error.flatten(),
+        errors: validation.error.flatten()
       });
     }
 
@@ -88,7 +87,7 @@ router.post("/loans", firebaseAuth, async (req, res) => {
     if (!userId) {
       return res.status(401).json({
         success: false,
-        message: "User authentication failed",
+        message: "User authentication failed"
       });
     }
 
@@ -97,7 +96,7 @@ router.post("/loans", firebaseAuth, async (req, res) => {
     if (!book) {
       return res.status(404).json({
         success: false,
-        message: "Book not found",
+        message: "Book not found"
       });
     }
 
@@ -105,14 +104,14 @@ router.post("/loans", firebaseAuth, async (req, res) => {
     const existingLoan = await Loan.findOne({
       where: {
         bookId,
-        status: "active",
-      },
+        status: "active"
+      }
     });
 
     if (existingLoan) {
       return res.status(409).json({
         success: false,
-        message: "This book is already loaned",
+        message: "This book is already loaned"
       });
     }
 
@@ -124,39 +123,36 @@ router.post("/loans", firebaseAuth, async (req, res) => {
       bookId,
       userId,
       dueDate,
-      status: "active",
+      status: "active"
     });
 
-    const loanWithDetails = await Loan.findByPk(
-      loan.get("id") as number,
-      {
-        include: [
-          {
-            model: Book,
-            as: "book",
-          },
-          {
-            model: User,
-            as: "user",
-            attributes: {
-              exclude: ["password"],
-            },
-          },
-        ],
-      },
-    );
+    const loanWithDetails = await Loan.findByPk(loan.get("id") as number, {
+      include: [
+        {
+          model: Book,
+          as: "book"
+        },
+        {
+          model: User,
+          as: "user",
+          attributes: {
+            exclude: ["password"]
+          }
+        }
+      ]
+    });
 
     return res.status(201).json({
       success: true,
       message: "Book loan created successfully",
-      loan: loanWithDetails,
+      loan: loanWithDetails
     });
   } catch (error) {
     console.error("Create loan error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Failed to create loan",
+      message: "Failed to create loan"
     });
   }
 });
