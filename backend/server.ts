@@ -20,11 +20,11 @@ import addBookToUser from "./routes/BookRoutes/addBookToUser.js";
 import getUserBooks from "./routes/BookRoutes/getUserBooks.js";
 import deleteUserBooks from "./routes/BookRoutes/deleteBookFromUser.js";
 // api loan
-import LoanBook from "./routes/LoanRoutes/LoanRoutes.js";
-import myLoanRoutes from "./routes/LoanRoutes/MyLoanRoutes.js";
-import allLoanRoutes from "./routes/LoanRoutes/AllLoanRoutes.js";
-import returnLoanRoute from "./routes/LoanRoutes/ReturnLoanRoutes.js";
-import GetAllReturnLoanBooksRoute from "./routes/LoanRoutes/GetAllReturnedBooksRoutes.js";
+import LoanBook from "./routes/LoanRoutes/loanRoutes.js";
+import myLoanRoutes from "./routes/LoanRoutes/myLoanRoutes.js";
+import allLoanRoutes from "./routes/LoanRoutes/getAllLoans.js";
+import returnLoanRoute from "./routes/LoanRoutes/returnLoanRoutes.js";
+import GetAllReturnLoanBooksRoute from "./routes/LoanRoutes/getAllReturnedBooksRoutes.js";
 ///
 const app = express();
 const PORT = Number(process.env.PORT) || 5020;
@@ -74,7 +74,6 @@ app.use("/api", returnLoanRoute);
 app.use("/api", GetAllReturnLoanBooksRoute);
 
 ///
-
 
 export { app };
 
