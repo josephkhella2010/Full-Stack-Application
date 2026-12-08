@@ -14,7 +14,7 @@ export interface AuthRequest extends Request {
 export const firebaseAuth = async (
   req: AuthRequest,
   res: Response,
-  next: NextFunction,
+  next: NextFunction
 ) => {
   try {
     const authHeader = req.headers.authorization;
@@ -22,7 +22,7 @@ export const firebaseAuth = async (
     if (!authHeader?.startsWith("Bearer ")) {
       return res.status(401).json({
         success: false,
-        message: "Authorization header is required",
+        message: "Authorization header is required"
       });
     }
 
@@ -34,8 +34,8 @@ export const firebaseAuth = async (
       payload: {
         sub: decoded.uid,
         email: decoded.email,
-        name: decoded.name,
-      },
+        name: decoded.name
+      }
     };
 
     next();
@@ -44,7 +44,7 @@ export const firebaseAuth = async (
 
     return res.status(401).json({
       success: false,
-      message: "Invalid or expired Firebase token",
+      message: "Invalid or expired Firebase token"
     });
   }
 };

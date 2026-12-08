@@ -4,8 +4,8 @@ const baseURL = "http://localhost:5020/api";
 const axiosInstance = axios.create({
   baseURL,
   headers: {
-    "Content-Type": "application/json",
-  },
+    "Content-Type": "application/json"
+  }
 });
 
 axiosInstance.interceptors.response.use(
@@ -13,13 +13,13 @@ axiosInstance.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       localStorage.removeItem("user");
+      localStorage.removeItem("token");
 
-      // Notify the React application that the session has expired.
       window.dispatchEvent(new Event("auth:expired"));
     }
 
     return Promise.reject(error);
-  },
+  }
 );
 
 interface ApiRequest {
@@ -39,17 +39,17 @@ export const apiRequest = async ({
   token,
   body,
   headers,
-  params,
+  params
 }: ApiRequest) => {
   const response = await axiosInstance({
     url: `/${api}${endpoint}`,
     method,
     headers: {
       ...headers,
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
     },
     data: body,
-    params,
+    params
   });
 
   return response.data;
