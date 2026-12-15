@@ -75,3 +75,17 @@ export interface GetAllReturnedBooksResponse {
   count: number;
   returnedBooks: ReturnedBookType[];
 }
+
+
+export interface PaginationType {
+  totalItems: number;
+  totalPages: number;
+  currentPage: number;
+  limit: number;
+  itemsOnPage: number;
+  filteredItemsOnPage: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+  nextPage: number | null;
+  previousPage: number | null;
+}

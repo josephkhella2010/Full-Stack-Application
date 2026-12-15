@@ -4,7 +4,7 @@ import cors from "cors";
 import "./models/associations.js";
 import { connectDatabase } from "./config/connectDatabase.js";
 
-// api routes
+// api user routes
 import userRoutes from "./routes/UserRoutes/getAllUser.js";
 import registerUser from "./routes/UserRoutes/registerUser.js";
 import getUserById from "./routes/UserRoutes/getUserById.js";
@@ -12,14 +12,16 @@ import loginUser from "./routes/UserRoutes/loginUser.js";
 import loginUserWithGoogle from "./routes/UserRoutes/LoginWithGoogleRoutes.js";
 import deleteUser from "./routes/UserRoutes/deleteUser.js";
 import updateUser from "./routes/UserRoutes/updateUser.js";
-// import  api books
+// import  api books route
 import getAllBooks from "./routes/BookRoutes/getAllBooks.js";
+import getPaginatedBooks from "./routes/BookRoutes/bookPagination.js";
+
 import getBookById from "./routes/BookRoutes/getBookById.js";
 import createBook from "./routes/BookRoutes/createBook.js";
 import addBookToUser from "./routes/BookRoutes/addBookToUser.js";
 import getUserBooks from "./routes/BookRoutes/getUserBooks.js";
 import deleteUserBooks from "./routes/BookRoutes/deleteBookFromUser.js";
-// api loan
+// api loan routes
 import LoanBook from "./routes/LoanRoutes/loanRoutes.js";
 import myLoanRoutes from "./routes/LoanRoutes/myLoanRoutes.js";
 import allLoanRoutes from "./routes/LoanRoutes/getAllLoans.js";
@@ -61,6 +63,7 @@ app.use("/api", deleteUser);
 app.use("/api", updateUser);
 // Book Routes
 app.use("/api", getAllBooks);
+app.use("/api", getPaginatedBooks);
 app.use("/api", getBookById);
 app.use("/api", createBook);
 app.use("/api", addBookToUser);

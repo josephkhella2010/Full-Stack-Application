@@ -17,6 +17,7 @@ import { watchCreateLoanToUser } from "./LoanSaga/CreateLoanToUserSaga";
 import { watchReturnLoan } from "./LoanSaga/returnLoanSaga";
 import { WatchFetchGoogleLoginUser } from "./UserSaga/fetchLoginWithGoogleSaga";
 import { WatchFetchAllReturnedBooks } from "./LoanSaga/GetAllReturnedBooksSaga";
+import { watchFetchPaginationBook } from "./bookSaga/fetchPaginationBook";
 
 export default function* RootSaga() {
   yield all([
@@ -28,6 +29,7 @@ export default function* RootSaga() {
     WatchFetchDeleteUser(),
     WatchFetchUpdateUser(),
     watchFetchBooks(),
+    watchFetchPaginationBook(),
     watchFetchBookById(),
     watchAddBookToUser(),
     //watchFetchUserBooks(),

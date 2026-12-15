@@ -30,7 +30,8 @@ export const updateBookSchema = z
 
     author: z.string().trim().min(1, "Author is required").max(255).optional(),
 
-    description: z.string().trim().optional()
+    description: z.string().trim().optional(),
+    category: z.string().max(100).default("").optional()
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided"
@@ -50,6 +51,7 @@ export const BookIdSchema = z.object({
 
 export const getBooksQuerySchema = z.object({
   title: z.string().trim().optional(),
+  category: z.string().max(100).default("").optional(),
   sortBy: z.enum(["date", "title"]).default("date"),
   dateOrder: z.enum(["asc", "desc"]).default("desc"),
   titleOrder: z.enum(["az", "za"]).default("az")
