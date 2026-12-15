@@ -42,6 +42,7 @@ describe("POST /api/books", () => {
       id: 1,
       title: "Test Book",
       author: "Test Author",
+      category: "",
       imgs: [],
       userId: null
     };
@@ -63,6 +64,7 @@ describe("POST /api/books", () => {
     expect(Book.create).toHaveBeenCalledWith({
       title: "Test Book",
       author: "Test Author",
+      category: "",
       imgs: [],
       userId: null
     });
@@ -73,6 +75,7 @@ describe("POST /api/books", () => {
       id: 2,
       title: "My Book",
       author: "Test Author",
+      category: "",
       imgs: [],
       userId: mockFirebaseUid
     };
@@ -93,6 +96,7 @@ describe("POST /api/books", () => {
     expect(Book.create).toHaveBeenCalledWith({
       title: "My Book",
       author: "Test Author",
+      category: "",
       imgs: [],
       userId: mockFirebaseUid
     });

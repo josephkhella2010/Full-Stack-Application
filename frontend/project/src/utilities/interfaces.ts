@@ -18,6 +18,7 @@ export interface BookType {
   title: string;
   author: string;
   description: string;
+  category?: string;
   imgs: string[];
   userId: null | string;
   createdAt: string;

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createUseStyles } from "react-jss";
@@ -133,6 +132,26 @@ const useStyles = createUseStyles({
     fontSize: "14px",
     marginBottom: "12px"
   },
+  category: {
+    color: "white",
+    fontSize: "14px",
+    marginBottom: "12px",
+    borderRadius: "10px",
+    backgroundColor: "#205c34",
+    width: "fit-content",
+    padding: "3px 6px 8px 6px",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    "& strong": {
+      marginRight: "8px",
+      color: "white"
+    }
+  },
+
+  categoryValue: {
+    color: "gold"
+  },
 
   description: {
     color: "#78847d",
@@ -259,7 +278,7 @@ export default function BooksPage() {
   const currentPage =
     Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
 
-  // Fetch books 
+  // Fetch books
   useEffect(() => {
     dispatch({
       type: "FETCH_ALL_BOOKS"
@@ -446,7 +465,11 @@ export default function BooksPage() {
                 <h2 className={classes.bookTitle}>{book.title}</h2>
 
                 <p className={classes.author}>
-                  <strong>Author:</strong> {book.author}
+                  <strong>Author: </strong> {book.author}
+                </p>
+                <p className={classes.category}>
+                  <strong>Category:</strong>
+                  <span className={classes.categoryValue}>{book.category}</span>
                 </p>
 
                 <p className={classes.description}>{book.description}</p>

@@ -14,7 +14,7 @@ export const createBookSchema = z.object({
     .max(255, "Author cannot exceed 255 characters"),
 
   description: z.string().trim().optional(),
-  category: z.string().trim().optional(),
+  category: z.string().max(100).default("").optional(),
   imgs: z.array(z.string().url("Invalid image URL")).default([]),
   userId: z.string().trim().min(1, "User ID is required").nullable().optional()
 });
