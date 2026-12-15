@@ -14,6 +14,7 @@ export const createBookSchema = z.object({
     .max(255, "Author cannot exceed 255 characters"),
 
   description: z.string().trim().optional(),
+  category: z.string().trim().optional(),
   imgs: z.array(z.string().url("Invalid image URL")).default([]),
   userId: z.string().trim().min(1, "User ID is required").nullable().optional()
 });
@@ -29,7 +30,8 @@ export const updateBookSchema = z
 
     author: z.string().trim().min(1, "Author is required").max(255).optional(),
 
-    description: z.string().trim().optional()
+    description: z.string().trim().optional(),
+    category: z.string().trim().optional()
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided"
@@ -49,6 +51,8 @@ export const BookIdSchema = z.object({
 
 export const getBooksQuerySchema = z.object({
   title: z.string().trim().optional(),
+  category: z.string().trim().optional(),
+
   sortBy: z.enum(["date", "title"]).default("date"),
   dateOrder: z.enum(["asc", "desc"]).default("desc"),
   titleOrder: z.enum(["az", "za"]).default("az")
