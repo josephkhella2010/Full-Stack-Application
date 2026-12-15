@@ -6,33 +6,37 @@ export const Book = sequelize.define(
   {
     title: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: false
     },
     author: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: false
     },
     description: {
       type: DataTypes.TEXT,
-      allowNull: true,
+      allowNull: true
+    },
+    category: {
+      type: DataTypes.STRING(100),
+      allowNull: true
     },
     imgs: {
       type: DataTypes.ARRAY(DataTypes.STRING),
       allowNull: false,
-      defaultValue: [],
+      defaultValue: []
     },
     userId: {
       type: DataTypes.STRING(128),
       allowNull: true,
       references: {
         model: "users",
-        key: "firebaseUid",
-      },
-    },
+        key: "firebaseUid"
+      }
+    }
   },
   {
     tableName: "books",
     timestamps: true,
-    underscored: true,
-  },
+    underscored: true
+  }
 );
