@@ -1,10 +1,20 @@
 import { Router } from "express";
-import { Op, type Order, type WhereOptions } from "sequelize";
-
 import { Book } from "../../models/BookSchema.js";
 import { getBooksQuerySchema } from "../../zodValidation/BookSchema.js";
 
 const router = Router();
+
+// Type for books returned by Sequelize
+type BookRow = {
+  id: number;
+  title: string;
+  author: string;
+  category: string;
+  description?: string | null;
+  imgs?: string[];
+  createdAt: Date | string;
+  updatedAt?: Date | string;
+};
 
 router.get("/pagination/books", async (req, res) => {
   try {
@@ -28,46 +38,51 @@ router.get("/pagination/books", async (req, res) => {
     // 3. Extract validated query parameters
     const { title, category, sortBy, dateOrder, titleOrder } = validation.data;
 
-    // 4. Search filters
-    const where: WhereOptions = {};
+    // 4. Fetch only the requested page
+    const result = await Book.findAndCountAll({
+      limit,
+      offset,
+      order: [["createdAt", "DESC"]],
+      raw: true
+    });
+
+    const count = result.count;
+    const rows = result.rows as unknown as BookRow[];
+
+    // 5. Filter only books on the selected page
+    let books = [...rows];
 
     if (title) {
-      where.title = {
-        [Op.iLike]: `%${title}%`
-      };
+      books = books.filter((book) =>
+        book.title.toLowerCase().includes(title.toLowerCase())
+      );
     }
 
     if (category) {
-      where.category = {
-        [Op.iLike]: `%${category}%`
-      };
+      books = books.filter(
+        (book) => book.category?.toLowerCase() === category.toLowerCase()
+      );
     }
 
-    // 5. Sorting using switch case
-    let order: Order;
-
+    // 6. Sort only books on the selected page
     switch (sortBy) {
       case "date":
-        order = [["createdAt", dateOrder === "asc" ? "ASC" : "DESC"]];
+        books.sort((a, b) => {
+          const difference =
+            new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+
+          return dateOrder === "asc" ? difference : -difference;
+        });
         break;
 
       case "title":
-        order = [["title", titleOrder === "az" ? "ASC" : "DESC"]];
-        break;
+        books.sort((a, b) => {
+          const difference = a.title.localeCompare(b.title);
 
-      default:
-        order = [["createdAt", "DESC"]];
+          return titleOrder === "az" ? difference : -difference;
+        });
         break;
     }
-
-    // 6. Fetch books
-    const { count, rows } = await Book.findAndCountAll({
-      where,
-      limit,
-      offset,
-      order,
-      raw: true
-    });
 
     // 7. Calculate pagination
     const totalPages = Math.ceil(count / limit);
@@ -76,13 +91,14 @@ router.get("/pagination/books", async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Books retrieved successfully",
-      books: rows,
+      books,
       pagination: {
         totalItems: count,
         totalPages,
         currentPage: page,
         limit,
         itemsOnPage: rows.length,
+        filteredItemsOnPage: books.length,
         hasNextPage: page < totalPages,
         hasPreviousPage: page > 1,
         nextPage: page < totalPages ? page + 1 : null,

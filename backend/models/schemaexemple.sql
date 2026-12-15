@@ -42,6 +42,7 @@ CREATE TABLE public.books (
     title VARCHAR(255) NOT NULL,
     author VARCHAR(255) NOT NULL,
     description TEXT,
+    category VARCHAR(100) NOT NULL,
     imgs TEXT[] NOT NULL DEFAULT '{}',
     user_id VARCHAR(128),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
