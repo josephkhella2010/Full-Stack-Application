@@ -76,7 +76,6 @@ export interface GetAllReturnedBooksResponse {
   returnedBooks: ReturnedBookType[];
 }
 
-
 export interface PaginationType {
   totalItems: number;
   totalPages: number;
@@ -89,3 +88,16 @@ export interface PaginationType {
   nextPage: number | null;
   previousPage: number | null;
 }
+
+export type MockReturnedBook = {
+  returnedBookId: number;
+  person: string;
+  borrowedAt: string;
+  dueDate: string;
+  returnedAt: string;
+  book: {
+    id: number;
+    title: string;
+    author: string;
+  } | null;
+};

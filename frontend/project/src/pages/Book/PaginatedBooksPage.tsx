@@ -269,11 +269,7 @@ const PaginatedPage = () => {
   return (
     <div className={classes.page}>
       <header className={classes.header}>
-        <h1 className={classes.heading}>Paginated Books</h1>
-
-        <button className={classes.button} onClick={() => navigate("/books")}>
-          Back to Books
-        </button>
+        <h1> Books</h1>
       </header>
 
       <section className={classes.controls}>

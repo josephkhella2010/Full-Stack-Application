@@ -166,12 +166,10 @@ function BookDetailsPage() {
     (state: RootState) => state.loadingErrorSlice.error
   );
 
-  // Check whether the logged-in user has this book
   const alreadyAdded = userBooks.some(
     (userBook) => String(userBook.id) === String(book?.id)
   );
 
-  // Check active loan
   const isAlreadyLoaned =
     activeLoan?.status === "active" &&
     String(activeLoan.bookId) === String(book?.id);

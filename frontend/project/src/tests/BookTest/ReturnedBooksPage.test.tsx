@@ -2,19 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ReturnedBooksPage from "../../pages/Book/ReturnedBooksPage";
-
-type MockReturnedBook = {
-  returnedBookId: number;
-  person: string;
-  borrowedAt: string;
-  dueDate: string;
-  returnedAt: string;
-  book: {
-    id: number;
-    title: string;
-    author: string;
-  } | null;
-};
+import type { MockReturnedBook } from "../../utilities/interfaces";
 
 const mocks = vi.hoisted(() => ({
   dispatch: vi.fn(),
