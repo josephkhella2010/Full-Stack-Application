@@ -7,7 +7,6 @@ const router = Router();
 
 router.get("/users/:uid", firebaseAuth, async (req: AuthRequest, res) => {
   try {
-    // 1. Validate UID using Zod
     const parsed = idSchema.safeParse(req.params);
 
     if (!parsed.success) {
@@ -19,7 +18,6 @@ router.get("/users/:uid", firebaseAuth, async (req: AuthRequest, res) => {
 
     const requestedUid = parsed.data.uid;
 
-    // 2. Get UID from verified Firebase token
     const firebaseUid = req.auth?.payload.sub;
 
     if (!firebaseUid) {
@@ -29,7 +27,6 @@ router.get("/users/:uid", firebaseAuth, async (req: AuthRequest, res) => {
       });
     }
 
-    // 3. Check that the requested UID belongs to the token owner
     if (requestedUid !== firebaseUid) {
       return res.status(403).json({
         success: false,
@@ -37,7 +34,6 @@ router.get("/users/:uid", firebaseAuth, async (req: AuthRequest, res) => {
       });
     }
 
-    // 4. Find user in PostgreSQL using Firebase UID
     const user = await User.findOne({
       where: {
         firebaseUid,
@@ -61,7 +57,6 @@ router.get("/users/:uid", firebaseAuth, async (req: AuthRequest, res) => {
       });
     }
 
-    // 5. Return the user's profile
     return res.status(200).json({
       success: true,
       user,

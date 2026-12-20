@@ -1,5 +1,4 @@
 import { Router } from "express";
-
 import { Loan } from "../../models/LoanSchema.js";
 import { Book } from "../../models/BookSchema.js";
 
@@ -9,8 +8,6 @@ import {
 } from "../../middleware/firebaseAuth.js";
 
 const router = Router();
-
-// GET /api/my-loans
 
 router.get("/my-loans", firebaseAuth, async (req, res) => {
   try {
