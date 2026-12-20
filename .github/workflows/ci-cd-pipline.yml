@@ -43,11 +43,19 @@ jobs:
       - name: Install backend dependencies
         run: npm ci
         working-directory: ./backend
+      #########################################
+      #  Create Firebase service account steps
+      #########################################
 
       - name: Create Firebase service account file
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
+          test -n "$FIREBASE_SERVICE_ACCOUNT" || {
+            echo "Firebase service account secret is missing"
+            exit 1
+          }
+          mkdir -p config
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > config/serviceAccountKey.json
         working-directory: ./backend
 
