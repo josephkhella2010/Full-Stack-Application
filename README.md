@@ -600,11 +600,9 @@ Depending on the configured triggers and jobs, GitHub Actions can:
 
 The project was developed collaboratively as a group course project.
 
-| Team Member   | Responsibilities                     |
-| ------------- | ------------------------------------ |
-| Team Member 1 | Frontend development                 |
-| Team Member 2 | Backend development                  |
-| Team Member 3 | Database, testing, and documentation |
+| Team Member | Responsibilities                                                                 |
+| ----------- | -------------------------------------------------------------------------------- |
+| Team Member | Frontend development, Backend development , Database, testing, and documentation |
 
 Replace these placeholders with the actual team members and their responsibilities.
 
