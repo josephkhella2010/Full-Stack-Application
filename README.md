@@ -2,7 +2,7 @@
 
 A full-stack Library Management System developed as a final course project. The application allows users to browse books, manage their accounts, borrow books, return books, and track their borrowing history.
 
-Built with React, TypeScript, Express.js, PostgreSQL, Sequelize, and Firebase Authentication. Docker Compose is used to run the application and database services.
+Built with React, TypeScript, Express.js, PostgreSQL, Sequelize, and Firebase Authentication. Docker Compose is used to run the application and database services. GitHub Actions is used for automated CI/CD workflows.
 
 **GitHub Repository:** [Full-Stack-Application](https://github.com/josephkhella2010/Full-Stack-Application)
 
@@ -10,23 +10,23 @@ Built with React, TypeScript, Express.js, PostgreSQL, Sequelize, and Firebase Au
 
 ## Table of Contents
 
-1. [Project Overview](#project-overview)
-2. [Features](#features)
-3. [Technologies](#technologies)
-4. [Project Structure](#project-structure)
-5. [Requirements](#requirements)
-6. [Installation](#installation)
-7. [Environment Variables](#environment-variables)
-8. [Running with Docker](#running-with-docker)
-9. [Application URLs](#application-urls)
-10. [Authentication](#authentication)
-11. [Database](#database)
-12. [Backend API](#backend-api)
-13. [Testing](#testing)
-14. [GitHub Collaboration](#github-collaboration)
-15. [Team Members](#team-members)
-16. [Future Improvements](#future-improvements)
-17. [License](#license)
+1. [Project Overview](#1-project-overview)
+2. [Features](#2-features)
+3. [Technologies](#3-technologies)
+4. [Project Structure](#4-project-structure)
+5. [Requirements](#5-requirements)
+6. [Installation](#6-installation)
+7. [Environment Variables](#7-environment-variables)
+8. [Running with Docker](#8-running-with-docker)
+9. [Application URLs](#9-application-urls)
+10. [Authentication](#10-authentication)
+11. [Database](#11-database)
+12. [Backend API](#12-backend-api)
+13. [Testing](#13-testing)
+14. [GitHub Collaboration and CI/CD](#14-github-collaboration-and-cicd)
+15. [Team Members](#15-team-members)
+16. [Future Improvements](#16-future-improvements)
+17. [License](#17-license)
 
 ---
 
@@ -34,13 +34,15 @@ Built with React, TypeScript, Express.js, PostgreSQL, Sequelize, and Firebase Au
 
 The Library Management System is a web application designed to simplify book management and borrowing.
 
-Users can register, log in, browse available books, view book details, borrow books, return books, and manage their personal information.
+Users can register, log in, browse available books, view book details, borrow books, return books, manage their personal libraries, and update their personal information.
 
 The application consists of three main parts:
 
 - **Frontend:** React application providing the user interface.
 - **Backend:** Express REST API handling application logic and requests.
 - **Database:** PostgreSQL database managed through Sequelize ORM.
+
+The application uses Firebase Authentication for user authentication and Docker Compose to manage the development environment.
 
 ---
 
@@ -53,13 +55,34 @@ The application consists of three main parts:
 - Google authentication.
 - User information management.
 - Protected application routes.
+- Firebase authentication.
 
 ### Book Management
 
 - Browse available books.
 - View individual book details.
 - Display book information.
+- Search books by title.
+- Filter books by category.
 - Manage books through backend API operations.
+
+### Book Pagination
+
+- Paginated book listing.
+- Navigate between pages.
+- Select the number of books displayed per page.
+- Display pagination information.
+- Search and filter books.
+- Sort books by title.
+- Sort books by date.
+- Navigate to the next and previous pages.
+
+### Personal Library
+
+- Add books to a personal library.
+- View books in a personal library.
+- Remove books from a personal library.
+- Manage personal book collections.
 
 ### Borrowing Management
 
@@ -68,6 +91,7 @@ The application consists of three main parts:
 - Return borrowed books.
 - View returned books.
 - Track borrowing history.
+- Display borrowing and return information.
 
 ### Technical Features
 
@@ -76,8 +100,12 @@ The application consists of three main parts:
 - Firebase authentication.
 - PostgreSQL relational database.
 - Sequelize models and relationships.
+- Redux Toolkit state management.
+- Redux Saga for asynchronous operations.
 - Automated frontend and backend testing.
 - Docker containerization.
+- GitHub Actions CI/CD workflow.
+- Error handling and HTTP status codes.
 
 ---
 
@@ -95,6 +123,8 @@ The application consists of three main parts:
 - Firebase Authentication
 - Vitest
 - React Testing Library
+- Jest DOM
+- User Event
 
 ### Backend
 
@@ -108,13 +138,14 @@ The application consists of three main parts:
 - Vitest
 - Supertest
 
-### Development Tools
+### Development and DevOps Tools
 
 - Docker
 - Docker Compose
 - pgAdmin
 - Git
 - GitHub
+- GitHub Actions
 - Visual Studio Code
 
 ---
@@ -124,12 +155,17 @@ The application consists of three main parts:
 ```text
 Full-Stack-Application/
 │
+├── .github/
+│   └── workflows/
+│       └── ci-cd-pipline.yml
+│
 ├── backend/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   │   └── LoanRoutes/
 │   ├── tests/
+│   ├── utilities/
+│   ├── zodValidation/
 │   ├── server.ts
 │   ├── package.json
 │   ├── Dockerfile
@@ -142,6 +178,7 @@ Full-Stack-Application/
 │       │   ├── pages/
 │       │   ├── utilities/
 │       │   ├── FirebaseConfig/
+│       │   ├── redux/
 │       │   └── tests/
 │       ├── package.json
 │       ├── vite.config.ts
@@ -151,6 +188,12 @@ Full-Stack-Application/
 ├── .env.example
 └── README.md
 ```
+
+### GitHub Actions Workflow
+
+The `.github/workflows/ci-cd-pipline.yml` file contains the GitHub Actions workflow configuration.
+
+GitHub Actions can automatically execute development checks when changes are pushed to the repository or when pull requests are created, according to the workflow triggers.
 
 ---
 
@@ -183,6 +226,8 @@ cd Full-Stack-Application
 ```
 
 Create the required environment files using the `.env.example` templates.
+
+Configure the environment variables before starting the application.
 
 ---
 
@@ -330,6 +375,10 @@ The frontend uses Firebase Authentication to sign in users and obtain Firebase I
 
 The backend uses Firebase Admin SDK to verify authentication tokens and protect authorized API routes.
 
+Protected API endpoints require a valid Firebase authentication token.
+
+Requests without a valid authentication token receive an HTTP `401 Unauthorized` response.
+
 ---
 
 ## 11. Database
@@ -338,13 +387,30 @@ The application uses PostgreSQL as its relational database.
 
 Sequelize ORM is used to define models, relationships, and database operations.
 
-Main application resources include:
+### Main Database Models
 
-- Users
-- Books
-- Loans
+The application contains five main Sequelize models:
 
-The database relationships connect users, books, and borrowing records.
+| Model        | Description                                       |
+| ------------ | ------------------------------------------------- |
+| User         | Stores user information.                          |
+| Book         | Stores book information.                          |
+| UserBook     | Connects users with their personal library books. |
+| Loan         | Stores borrowing records.                         |
+| ReturnedBook | Stores returned book records.                     |
+
+### Database Relationships
+
+The models use Sequelize associations to connect users, books, personal libraries, loans, and returned book records.
+
+Main relationships include:
+
+- User has many UserBook records.
+- Book has many UserBook records.
+- User has many Loan records.
+- Book has many Loan records.
+- User has many ReturnedBook records.
+- Book has many ReturnedBook records.
 
 pgAdmin is available for database administration and inspection.
 
@@ -354,16 +420,18 @@ pgAdmin is available for database administration and inspection.
 
 The backend provides a REST API built with Express.js and TypeScript.
 
-### Main API resources
+### Main API Resources
 
-| Resource       | Description                     |
-| -------------- | ------------------------------- |
-| Users          | User account management         |
-| Books          | Book information and management |
-| Loans          | Borrowing and loan management   |
-| Returned Books | Returned book records           |
+| Resource         | Description                                              |
+| ---------------- | -------------------------------------------------------- |
+| Users            | User account management.                                 |
+| Books            | Book information and management.                         |
+| Personal Library | Manage books belonging to a user's library.              |
+| Loans            | Borrowing and loan management.                           |
+| Returned Books   | Returned book records.                                   |
+| Paginated Books  | Retrieve books using pagination, filtering, and sorting. |
 
-### API functionality
+### API Functionality
 
 The backend supports:
 
@@ -371,10 +439,35 @@ The backend supports:
 - Creating resources.
 - Updating resources.
 - Deleting resources.
+- Adding and removing books from personal libraries.
+- Borrowing and returning books.
+- Retrieving paginated book lists.
+- Searching and filtering books.
+- Sorting books by title and date.
 - Validating request bodies and parameters using Zod.
 - Authentication middleware for protected routes.
 - Appropriate HTTP status codes.
 - Clear error responses.
+
+### Book Pagination
+
+The paginated books API supports:
+
+- Page selection.
+- Configurable page limits.
+- Title filtering.
+- Category filtering.
+- Sorting by title.
+- Sorting by creation date.
+- Pagination metadata, including total items, total pages, current page, and next/previous page information.
+
+### Example API Endpoint
+
+| Method | Endpoint                  | Description                                               |
+| ------ | ------------------------- | --------------------------------------------------------- |
+| DELETE | `/api/my-library/:bookId` | Remove a book from the logged-in user's personal library. |
+
+For exact endpoint paths, request formats, and authentication requirements, refer to the route files inside `backend/routes/`.
 
 ### HTTP Status Codes
 
@@ -387,15 +480,13 @@ The backend supports:
 | 404    | Not Found             |
 | 500    | Internal Server Error |
 
-For exact endpoint paths and request formats, refer to the route files inside `backend/routes/`.
-
 ---
 
 ## 13. Testing
 
 The project uses Vitest for automated tests and Supertest for backend API testing.
 
-### Backend tests
+### Backend Tests
 
 Run backend tests:
 
@@ -405,7 +496,12 @@ docker compose exec backend npm test
 
 Backend tests cover API routes and server functionality.
 
-### Frontend tests
+**Latest backend test results:**
+
+- Test files: 19 passed.
+- Tests: 118 passed.
+
+### Frontend Tests
 
 Run frontend tests:
 
@@ -423,11 +519,26 @@ Frontend tests use:
 
 Tests cover React components and user interactions.
 
+**Latest frontend test results:**
+
+- Test files: 10 passed.
+- Tests: 85 passed.
+
+### Overall Test Results
+
+| Test suite | Test files passed | Tests passed |
+| ---------- | ----------------: | -----------: |
+| Backend    |                19 |          118 |
+| Frontend   |                10 |           85 |
+| **Total**  |            **29** |      **203** |
+
+All tests passed successfully in the latest test runs.
+
 ---
 
-## 14. GitHub Collaboration
+## 14. GitHub Collaboration and CI/CD
 
-GitHub was used throughout the development process for version control, task management, and collaboration.
+GitHub was used throughout the development process for version control, task management, collaboration, and automated workflows.
 
 ### GitHub Issues
 
@@ -446,8 +557,8 @@ GitHub Projects was used to organize tasks and monitor development progress.
 
 Tasks were managed through project stages such as:
 
-- To do
-- In progress
+- Todo
+- In Progress
 - Done
 
 ### Pull Requests
@@ -458,14 +569,61 @@ Pull Requests were used to review and merge code changes into the project.
 
 Git commits were used to record development progress and contributions.
 
-Useful project links:
+### GitHub Actions and CI/CD
+
+GitHub Actions is configured through the workflow file:
+
+```text
+.github/workflows/ci-cd-pipline.yml
+```
+
+The workflow provides automation for the project's development process.
+
+Depending on the configured triggers and jobs, GitHub Actions can:
+
+- Run automated checks when code is pushed.
+- Run checks when pull requests are created.
+- Execute project tests.
+- Help identify problems before merging changes.
+
+### Useful Project Links
 
 - [GitHub Repository](https://github.com/josephkhella2010/Full-Stack-Application)
 - [GitHub Issues](https://github.com/josephkhella2010/Full-Stack-Application/issues)
 - [GitHub Pull Requests](https://github.com/josephkhella2010/Full-Stack-Application/pulls)
+- [GitHub Project Board](https://github.com/users/josephkhella2010/projects/10/views/1)
+- [GitHub Actions](https://github.com/josephkhella2010/Full-Stack-Application/actions)
 
 ---
 
 ## 15. Team Members
 
-Add the actual team members and their responsibilities
+The project was developed collaboratively as a group course project.
+
+| Team Member   | Responsibilities                     |
+| ------------- | ------------------------------------ |
+| Team Member 1 | Frontend development                 |
+| Team Member 2 | Backend development                  |
+| Team Member 3 | Database, testing, and documentation |
+
+Replace these placeholders with the actual team members and their responsibilities.
+
+---
+
+## 16. Future Improvements
+
+Possible future improvements include:
+
+- Advanced book search.
+- More filtering options.
+- Improved user experience.
+- Additional book recommendations.
+- Enhanced borrowing history.
+- Additional automated tests.
+- Improved application performance.
+
+---
+
+## 17. License
+
+This project was developed for educational purposes as part of a full-stack development course.
