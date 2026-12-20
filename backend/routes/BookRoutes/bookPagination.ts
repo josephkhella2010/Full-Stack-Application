@@ -1,20 +1,9 @@
 import { Router } from "express";
 import { Book } from "../../models/BookSchema.js";
 import { getBooksQuerySchema } from "../../zodValidation/BookSchema.js";
+import { BookRow } from "../../utilities/interfaces.js";
 
 const router = Router();
-
-// Type for books returned by Sequelize
-type BookRow = {
-  id: number;
-  title: string;
-  author: string;
-  category: string;
-  description?: string | null;
-  imgs?: string[];
-  createdAt: Date | string;
-  updatedAt?: Date | string;
-};
 
 router.get("/pagination/books", async (req, res) => {
   try {

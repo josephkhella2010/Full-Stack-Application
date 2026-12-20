@@ -6,24 +6,9 @@ import { Book } from "../../models/BookSchema.js";
 import { firebaseAuth } from "../../middleware/firebaseAuth.js";
 
 import { getAllReturnedBooksResponseSchema } from "../../zodValidation/ReturnedBookSchema.js";
+import { ReturnedBookDatabaseType } from "../../utilities/interfaces.js";
 
-interface ReturnedBookDatabaseType {
-  id: number;
-  bookId: number;
-  userId: string | null;
-  username: string;
-  firstname: string;
-  lastname: string;
-  loanDate: Date;
-  dueDate: Date;
-  returnedAt: Date;
 
-  book: {
-    id: number;
-    title: string;
-    author: string;
-  } | null;
-}
 
 const router = Router();
 

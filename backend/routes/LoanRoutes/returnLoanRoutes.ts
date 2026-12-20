@@ -12,7 +12,6 @@ import {
 
 const router = Router();
 
-// DELETE /api/return-loan/:id
 router.delete("/return-loan/:id", firebaseAuth, async (req, res) => {
   try {
     const validation = loanIdSchema.safeParse(req.params);

@@ -6,7 +6,6 @@ import { firebaseAuth } from "../../middleware/firebaseAuth.js";
 
 const router = Router();
 
-// GET /api/loans
 router.get("/loans", firebaseAuth, async (_req, res) => {
   try {
     const loans = await Loan.findAll({

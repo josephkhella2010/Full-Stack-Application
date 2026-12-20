@@ -74,7 +74,6 @@ router.post("/register", async (req, res) => {
       firebaseUid: firebaseUser.uid,
     });
 
-    // 6. Return successful response
     return res.status(201).json({
       success: true,
       message: "Registration successful",
@@ -90,7 +89,7 @@ router.post("/register", async (req, res) => {
   } catch (error: unknown) {
     console.error("Registration error:", error);
 
-    // 7. Delete Firebase account if PostgreSQL creation failed
+    // 6. Delete Firebase account if PostgreSQL creation failed
     if (createdFirebaseUid) {
       try {
         await adminAuth.deleteUser(createdFirebaseUid);
