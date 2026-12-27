@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ReactNode } from "react";
 import RegisterPage from "../../pages/User/RegisterPage";
 
 const mocks = vi.hoisted(() => ({
@@ -18,6 +19,13 @@ vi.mock("react-redux", () => ({
     selector({
       loadingErrorSlice: mocks.loadingState
     })
+}));
+
+// Mock navigation
+vi.mock("react-router-dom", () => ({
+  Link: ({ to, children }: { to: string; children: ReactNode }) => (
+    <a href={to}>{children}</a>
+  )
 }));
 
 // Mock React JSS
