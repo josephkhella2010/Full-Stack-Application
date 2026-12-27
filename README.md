@@ -598,13 +598,13 @@ Depending on the configured triggers and jobs, GitHub Actions can:
 
 ## 15. Team Members
 
-The project was developed collaboratively as a group course project.
+The project was developed collaboratively as a group course project (Group 5).
 
-| Team Member | Responsibilities                                                                 |
-| ----------- | -------------------------------------------------------------------------------- |
-| Team Member | Frontend development, Backend development , Database, testing, and documentation |
-
-Replace these placeholders with the actual team members and their responsibilities.
+| Team Member           | Responsibilities                                                              |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Joseph Khella         | Backend API, database and Sequelize models, Docker and Docker Compose, CI/CD |
+| Bianca Wikberg Chaves | Frontend development                                                         |
+| Isak Forsberg         | Frontend development, UI and design, documentation                          |
 
 ---
 

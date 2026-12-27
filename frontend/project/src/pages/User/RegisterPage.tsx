@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { createUseStyles } from "react-jss";
+import { Link } from "react-router-dom";
 
 import type { RootState, AppDispatch } from "../../store/store";
 
@@ -95,6 +96,22 @@ const useStyles = createUseStyles({
       backgroundColor: "#9aafa1",
       cursor: "not-allowed",
       transform: "none"
+    }
+  },
+
+  switchText: {
+    marginTop: "22px",
+    textAlign: "center",
+    fontSize: "14px",
+    color: "#78847d"
+  },
+
+  switchLink: {
+    color: "#315b47",
+    fontWeight: 600,
+    textDecoration: "none",
+    "&:hover": {
+      textDecoration: "underline"
     }
   }
 });
@@ -205,6 +222,13 @@ function RegisterPage() {
             {isLoading && !error ? "Registering..." : "Register"}
           </button>
         </form>
+
+        <p className={classes.switchText}>
+          Already have an account?{" "}
+          <Link className={classes.switchLink} to="/login">
+            Log in
+          </Link>
+        </p>
       </div>
     </div>
   );

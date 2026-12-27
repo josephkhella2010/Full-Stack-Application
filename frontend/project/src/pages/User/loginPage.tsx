@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../../store/store";
 import { useAuth } from "../../utilities/IsLoggedFunction";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { createUseStyles } from "react-jss";
 
 const useStyles = createUseStyles({
@@ -105,6 +105,22 @@ const useStyles = createUseStyles({
       cursor: "not-allowed",
       transform: "none"
     }
+  },
+
+  switchText: {
+    marginTop: "22px",
+    textAlign: "center",
+    fontSize: "14px",
+    color: "#78847d"
+  },
+
+  switchLink: {
+    color: "#315b47",
+    fontWeight: 600,
+    textDecoration: "none",
+    "&:hover": {
+      textDecoration: "underline"
+    }
   }
 });
 
@@ -187,6 +203,13 @@ function Login() {
             {isLoading && !error ? "Logging in..." : "Log in"}
           </button>
         </form>
+
+        <p className={classes.switchText}>
+          Don&apos;t have an account?{" "}
+          <Link className={classes.switchLink} to="/register">
+            Register
+          </Link>
+        </p>
       </div>
     </div>
   );
