@@ -4,8 +4,12 @@ import { useAuth } from "../../../utilities/IsLoggedFunction";
 
 const useStyles = createUseStyles({
   container: {
-    padding: "90px 8%",
-    backgroundColor: "#20352b",
+    padding: "110px 8%",
+    background: `
+      linear-gradient(rgba(20, 53, 43, 0.9), rgba(20, 53, 43, 0.82)),
+      url("https://images.unsplash.com/photo-1507842217343-583bb7270b66")
+      center/cover no-repeat
+    `,
     color: "#fff",
     textAlign: "center"
   },

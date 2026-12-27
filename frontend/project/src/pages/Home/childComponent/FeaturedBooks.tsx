@@ -7,13 +7,28 @@ import { exampleBooks } from "../../../utilities/Arrays";
 const useStyles = createUseStyles({
   container: {
     padding: "100px 8%",
-    backgroundColor: "#fff",
+    background:
+      "radial-gradient(#e6dec9 1.2px, transparent 1.2px), linear-gradient(180deg, #fdfcf9, #f3efe4)",
+    backgroundSize: "22px 22px, 100% 100%",
     textAlign: "center"
   },
   heading: {
+    position: "relative",
+    display: "inline-block",
     fontSize: "2.5rem",
     color: "#20352b",
-    marginBottom: "15px"
+    marginBottom: "22px",
+    "&::after": {
+      content: "\"\"",
+      position: "absolute",
+      left: "50%",
+      bottom: "-12px",
+      transform: "translateX(-50%)",
+      width: "60px",
+      height: "3px",
+      borderRadius: "2px",
+      backgroundColor: "#d6a75c"
+    }
   },
   subtitle: {
     color: "#777",
@@ -27,14 +42,16 @@ const useStyles = createUseStyles({
     margin: "0 auto"
   },
   bookCard: {
-    backgroundColor: "#f8f6f0",
+    backgroundColor: "#ffffff",
+    border: "1px solid #ece6d8",
     borderRadius: "14px",
     overflow: "hidden",
     textAlign: "left",
+    boxShadow: "0 4px 14px rgba(32,53,43,.05)",
     transition: "all .3s ease",
     "&:hover": {
       transform: "translateY(-7px)",
-      boxShadow: "0 10px 25px rgba(0,0,0,.1)"
+      boxShadow: "0 12px 28px rgba(32,53,43,.12)"
     }
   },
   bookImage: {
