@@ -2,19 +2,65 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../../store/store";
 import { useAuth } from "../../utilities/IsLoggedFunction";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { createUseStyles } from "react-jss";
 
 const useStyles = createUseStyles({
   page: {
-    minHeight: "calc(100vh - 80px)",
+    minHeight: "100vh",
+    display: "grid",
+    gridTemplateColumns: "1.05fr 1fr",
+    "@media (max-width: 900px)": {
+      gridTemplateColumns: "1fr"
+    }
+  },
+
+  brandPanel: {
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
+    padding: "120px 8% 60px",
+    color: "#ffffff",
+    background: `
+      linear-gradient(rgba(20, 53, 43, 0.88), rgba(20, 53, 43, 0.8)),
+      url("https://images.unsplash.com/photo-1507842217343-583bb7270b66")
+      center/cover no-repeat
+    `,
+    "@media (max-width: 900px)": {
+      display: "none"
+    }
+  },
+
+  brandLogo: {
+    fontSize: "26px",
+    fontWeight: 800,
+    marginBottom: "28px"
+  },
+
+  brandTitle: {
+    fontSize: "2.4rem",
+    lineHeight: 1.2,
+    color: "#70a776",
+    margin: "0 0 18px"
+  },
+
+  brandText: {
+    fontSize: "1.05rem",
+    lineHeight: 1.8,
+    color: "#dfe6e1",
+    maxWidth: "440px"
+  },
+
+  formSide: {
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    padding: "40px 20px",
-    background: "linear-gradient(135deg, #f4f1e8 0%, #e8eee8 100%)",
-    boxSizing: "border-box",
-    paddingTop: "120px"
+    padding: "110px 20px 60px",
+    background:
+      "radial-gradient(#e6dec9 1.2px, transparent 1.2px), linear-gradient(135deg, #f4f1e8, #e8eee8)",
+    backgroundSize: "22px 22px, 100% 100%",
+    boxSizing: "border-box"
   },
 
   loginCard: {
@@ -105,6 +151,22 @@ const useStyles = createUseStyles({
       cursor: "not-allowed",
       transform: "none"
     }
+  },
+
+  switchText: {
+    marginTop: "22px",
+    textAlign: "center",
+    fontSize: "14px",
+    color: "#78847d"
+  },
+
+  switchLink: {
+    color: "#315b47",
+    fontWeight: 600,
+    textDecoration: "none",
+    "&:hover": {
+      textDecoration: "underline"
+    }
   }
 });
 
@@ -142,51 +204,69 @@ function Login() {
 
   return (
     <div className={classes.page}>
-      <div className={classes.loginCard}>
-        <h2 className={classes.title}>Welcome Back</h2>
-        <p className={classes.subtitle}>
-          Log in to your account and continue exploring your library.
+      <aside className={classes.brandPanel}>
+        <div className={classes.brandLogo}>BookNest</div>
+        <h2 className={classes.brandTitle}>Welcome back to your library</h2>
+        <p className={classes.brandText}>
+          Log in to borrow books, keep track of your loans and manage your
+          personal collection, all in one place.
         </p>
+      </aside>
 
-        <form className={classes.form} onSubmit={handleLogin}>
-          <div className={classes.field}>
-            <label className={classes.label} htmlFor="email">
-              Email
-            </label>
-            <input
-              className={classes.input}
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              required
-            />
-          </div>
+      <div className={classes.formSide}>
+        <div className={classes.loginCard}>
+          <h2 className={classes.title}>Welcome Back</h2>
+          <p className={classes.subtitle}>
+            Log in to your account and continue exploring your library.
+          </p>
 
-          <div className={classes.field}>
-            <label className={classes.label} htmlFor="password">
-              Password
-            </label>
-            <input
-              className={classes.input}
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              required
-            />
-          </div>
+          <form className={classes.form} onSubmit={handleLogin}>
+            <div className={classes.field}>
+              <label className={classes.label} htmlFor="email">
+                Email
+              </label>
+              <input
+                className={classes.input}
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                required
+              />
+            </div>
 
-          <button
-            className={classes.button}
-            type="submit"
-            disabled={isLoading && !error}
-          >
-            {isLoading && !error ? "Logging in..." : "Log in"}
-          </button>
-        </form>
+            <div className={classes.field}>
+              <label className={classes.label} htmlFor="password">
+                Password
+              </label>
+              <input
+                className={classes.input}
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <button
+              className={classes.button}
+              type="submit"
+              disabled={isLoading && !error}
+            >
+              {isLoading && !error ? "Logging in..." : "Log in"}
+            </button>
+          </form>
+
+          <p className={classes.switchText}>
+            Don&apos;t have an account?{" "}
+            <Link className={classes.switchLink} to="/register">
+              Register
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

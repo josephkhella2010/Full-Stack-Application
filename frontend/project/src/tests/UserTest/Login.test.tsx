@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ReactNode } from "react";
 import Login from "../../pages/User/loginPage";
 
 const mocks = vi.hoisted(() => ({
@@ -31,7 +32,10 @@ vi.mock("../../utilities/IsLoggedFunction", () => ({
 
 // Mock navigation
 vi.mock("react-router-dom", () => ({
-  useNavigate: () => mocks.navigate
+  useNavigate: () => mocks.navigate,
+  Link: ({ to, children }: { to: string; children: ReactNode }) => (
+    <a href={to}>{children}</a>
+  )
 }));
 
 // Mock React JSS
