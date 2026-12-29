@@ -603,7 +603,7 @@ The project was developed collaboratively as a group course project (Group 5).
 | Team Member           | Responsibilities                                                              |
 | --------------------- | ---------------------------------------------------------------------------- |
 | Joseph Khella         | Backend API, database and Sequelize models, Docker and Docker Compose, CI/CD |
-| Bianca Wikberg Chaves | Frontend development                                                         |
+| B | Frontend development                                                         |
 | Isak Forsberg         | Frontend development, UI and design, documentation                          |
 
 ---
